@@ -1,0 +1,329 @@
+/* ALENAFIT · Единая визуальная система от 29.12.2026.
+   Только оформление: не переопределяем hidden, доступность, обработчики, данные,
+   адреса и алгоритмы. Экранный слой отделён от печатных отчётов. */
+@media screen {
+html[data-afit-page] {
+  --bg:#10251f;--band:#122b25;--surface:#203b33;--surface-2:#29483e;
+  --teal:#2c6e5f;--amber:#f7bc54;--amber-ink:#172a20;
+  --ink:#f2f7f1;--muted:#b0c7bd;--line:#416054;
+  --sage:#9ec5a8;--green:#5da98a;
+  --body:"Golos Text","Segoe UI",system-ui,-apple-system,sans-serif;
+  --display:var(--body);--head:var(--body);--r-lg:19px;--r-md:14px;
+  --afit-glass:linear-gradient(146deg,rgba(198,237,218,.105),rgba(198,237,218,.035));
+  --afit-glass-solid:linear-gradient(146deg,#294a3e,#18332b);
+  --afit-inner:rgba(198,237,218,.052);
+  --afit-edge:rgba(191,226,209,.22);
+  --afit-sheen:inset 0 1px 0 rgba(235,251,244,.07);
+  --afit-focus:#f7bc54;--afit-ease:cubic-bezier(.2,.75,.25,1);
+  background:var(--bg);color:var(--ink);color-scheme:dark;
+}
+html[data-afit-page] body {
+  font-family:var(--body);font-size:15.5px;line-height:1.55;
+  background:radial-gradient(ellipse at 100% 2%,#365d4b 0%,transparent 35%),radial-gradient(ellipse at 0% 59%,#23493d 0%,transparent 43%),linear-gradient(150deg,#112a23,#0d211d 75%);
+  background-size:100% 100svh;background-repeat:repeat-y; color:var(--ink);
+}
+@media(min-width:700px){html[data-afit-page] body{background-attachment:fixed}}
+html[data-afit-page] h1,html[data-afit-page] h2,html[data-afit-page] h3,
+html[data-afit-page] h4 {font-family:var(--body);font-weight:700;letter-spacing:-.025em;line-height:1.18;text-wrap:balance;overflow-wrap:break-word}
+html[data-afit-page] h2{font-size:clamp(22px,4vw,32px)}
+html[data-afit-page] h3{font-size:clamp(16px,2.5vw,20px);line-height:1.25}
+html[data-afit-page] .page-hero{background:transparent;padding-block:22px 24px}
+html[data-afit-page] .page-hero h1{font-size:clamp(28px,4.6vw,44px);line-height:1.12;letter-spacing:-.035em}
+html[data-afit-page] .page-hero .lede{font-size:15px;max-width:60ch}
+html[data-afit-page] .tag {font-size:10.5px;font-weight:650;letter-spacing:.1em}
+html[data-afit-page] .lede,html[data-afit-page] .sub{color:var(--muted)}
+html[data-afit-page] .g {padding-inline:max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px))}
+html[data-afit-page] section:not(.hero):not(.page-hero):not(.final){padding-block-start:32px}
+@media(min-width:600px){html[data-afit-page] .g{padding-inline:max(25px,env(safe-area-inset-left,0px)) max(25px,env(safe-area-inset-right,0px))}}
+@media(max-width:359px){html[data-afit-page] .g{padding-inline:max(13px,env(safe-area-inset-left,0px)) max(13px,env(safe-area-inset-right,0px))}}
+html[data-afit-page] :focus-visible {outline:2px solid var(--afit-focus);outline-offset:3px}
+/* Единая группа действий: янтарь только для главного действия и активного состояния. */
+html[data-afit-page] :is(.btn,.tbtn,.big-btn,.menu-btn,.toc a,.task-shortcuts a,.cal-list a,.zal-toggle,.how-btn,.stepper button,.tab-btn,.tabs [role=tab],.opts label,.preset,.sw) {
+  border-radius:13px;font-family:var(--body);letter-spacing:0;
+}
+html[data-afit-page] .btn {font-size:14px;min-height:46px;padding:11px 16px;line-height:1.25}
+html[data-afit-page] .btn-main,
+html[data-afit-page] .tbtn:not(.ghost),
+html[data-afit-page] .tabs [role=tab][aria-selected=true] {
+  background:var(--amber);color:var(--amber-ink);box-shadow:0 4px 16px #f7bc5418;
+}
+html[data-afit-page] :is(.btn-line,.tbtn.ghost,.toc a,.task-shortcuts a,.cal-list a,.zal-toggle) {
+  background:var(--afit-inner);border:1px solid var(--afit-edge);box-shadow:var(--afit-sheen);color:var(--ink);
+}
+html[data-afit-page] .tbtn{font-size:14px;min-height:48px;padding:9px 14px}
+html[data-afit-page] :is(.field input:not([type=checkbox]):not([type=radio]):not([type=file]),.field select,.field textarea,textarea:not([hidden])) {
+  background:#142f27e8;border:1px solid var(--afit-edge);border-radius:11px;
+  color:var(--ink);font-family:var(--body);min-width:0;
+}
+html[data-afit-page] :is(input,textarea)::placeholder{color:#a4baaf;opacity:1}
+html[data-afit-page] :is(.field label,.flabel){font-weight:600;color:var(--ink)}
+/* Матовые поверхности. Никакого backdrop-filter на прокручиваемых карточках. */
+html[data-afit-page] :is(
+  .who article,.plan,.study,.test,.nut,.myth,.hand,.feed-item,.inv,.acc,.duo-card,
+  .hub-card,.eat-teaser,.teaser,.task-nav a,.tool-group,.gym-card,.report-sec .report,
+  .task-card,.recipe-card,.recipe,.request-preview,.diary-transfer,.fres,.chatwin,
+  .notice,.limits,.kz-g,.wk,.path,.check-card,.calc-box,.result-card,.card,
+  .test-card,.meal-card,.day-card,.kit-card,.progress-card,.news-card,.saved-card
+) {
+  background:var(--afit-glass);border-color:var(--afit-edge);
+  border-radius:var(--r-lg);box-shadow:var(--afit-sheen);min-width:0;
+}
+/* Внутренние панели, графики и итоги остаются тёмными, с тонким разделением. */
+html[data-afit-page] :is(.tool,.study .viz,.nums div,.verdict,.bar-track,.quiz .opts label,.cal,.wk,.diary-transfer,.result,.prog,.charts,.chart-box,.kcal-summary) {
+  background:var(--afit-inner);border-color:var(--afit-edge);border-radius:var(--r-md);
+}
+html[data-afit-page] .tool {border:1px solid var(--afit-edge);padding:clamp(12px,2.2vw,18px);min-width:0}
+html[data-afit-page] .test,html[data-afit-page] .study {padding:clamp(16px,3vw,28px);gap:15px}
+html[data-afit-page] :is(.test h2,.study h2,.nut h2){font-size:clamp(21px,3.4vw,29px)}
+html[data-afit-page] .study .viz{border:1px solid var(--afit-edge)}
+html[data-afit-page] .plan.primary{border-color:var(--amber);background:var(--afit-glass)}
+html[data-afit-page] .safety{background:var(--afit-glass);border-color:var(--amber)}
+html[data-afit-page] .myth{border-left-color:var(--amber)}
+html[data-afit-page] :is(.calc-grid,.test-body,.study-body,.nut-txt,.btn-row,.field,.score)>*{min-width:0}
+html[data-afit-page] :is(.test .tool,.study .viz,.report-sec .report,.vr-live-ring) svg{max-width:100%}
+/* Главная: не вкладываем тяжёлую рамку раздела в каждую внутреннюю карточку. */
+html[data-afit-page="index"] body.pilot-v2 {
+  --win:transparent;--win-hi:transparent;--win-2:#203b33;--win-edge:var(--afit-edge);--gap-win:24px;--r-win:19px;
+  background:radial-gradient(ellipse at 100% 2%,#365d4b 0%,transparent 35%),radial-gradient(ellipse at 0% 59%,#23493d 0%,transparent 43%),linear-gradient(150deg,#112a23,#0d211d 75%)!important;
+  background-size:100% 100svh!important;background-repeat:repeat-y!important;
+}
+html[data-afit-page="index"] body.pilot-v2 main>section:not(.hero):not(.final):not(#zachem)>.w {
+  background:transparent;border:0!important;box-shadow:none;overflow:visible;margin-inline:auto;padding:0;
+}
+html[data-afit-page="index"] body.pilot-v2 main>section:not(.hero):not(.final){padding-block:28px 0}
+html[data-afit-page="index"] body.pilot-v2 main section h2{font-size:clamp(23px,4.2vw,34px);line-height:1.15;letter-spacing:-.025em}
+html[data-afit-page="index"] body.pilot-v2 main .tag{font-size:10.5px;letter-spacing:.1em}
+html[data-afit-page="index"] body.pilot-v2 main .tag::before{width:6px;height:6px;border-radius:50%}
+html[data-afit-page="index"] body.pilot-v2 :is(.plan:not(.primary),.limits,.who article,.chatwin){background:var(--afit-glass);border:1px solid var(--afit-edge)!important;box-shadow:var(--afit-sheen)}
+html[data-afit-page="index"] body.pilot-v2 #plans .plan.primary{background:var(--afit-glass);border-color:var(--amber)}
+html[data-afit-page="index"] body.pilot-v2 .prog {
+  background:var(--afit-glass)!important;color:var(--ink);
+  border:1px solid var(--afit-edge)!important;box-shadow:var(--afit-sheen);
+}
+html[data-afit-page="index"] body.pilot-v2 .prog svg line{stroke:#608275}
+html[data-afit-page="index"] body.pilot-v2 .prog svg polyline{stroke:#86a99a}
+html[data-afit-page="index"] body.pilot-v2 .prog svg path.pilot-load-line{stroke:var(--sage)}
+html[data-afit-page="index"] body.pilot-v2 .prog svg circle{fill:var(--amber)}
+html[data-afit-page="index"] body.pilot-v2 .prog svg text{fill:var(--muted)}
+html[data-afit-page="index"] body.pilot-v2 .prog .legend,html[data-afit-page="index"] body.pilot-v2 .prog figcaption{color:var(--muted)}
+html[data-afit-page="index"] body.pilot-v2 .prog .legend i{background:var(--sage)}
+html[data-afit-page="index"] body.pilot-v2 .prog .legend i.d{background:none;border-color:var(--subtle,#86a99a)}
+html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.hero-over h1{font-family:var(--body);font-weight:700;font-size:clamp(28px,4.2vw,48px);line-height:1.13;letter-spacing:-.035em;text-wrap:balance}
+html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.sub{color:var(--muted);font-size:15px;line-height:1.48}
+html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.proof{
+  background:var(--afit-glass);border:1px solid var(--afit-edge);border-radius:var(--r-lg);
+  padding:4px 10px;gap:0;overflow:hidden;box-shadow:var(--afit-sheen)
+}
+html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.proof div{
+  background:transparent;border:0;border-inline-end:1px solid var(--afit-edge);border-radius:0;
+  box-shadow:none;padding:11px 10px;min-width:0;
+}
+html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.proof div:last-child{border-inline-end:0}
+html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.proof b{font:700 clamp(18px,3vw,23px)/1.18 var(--body);color:var(--ink)}
+html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.proof span{font-size:11.5px;color:var(--muted);margin-top:4px}
+html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.hero-photo{border-radius:23px;border:1px solid var(--afit-edge);box-shadow:none}
+html[data-afit-page="index"] body.pilot-v2.design-pilot .hero-photo>img{object-position:54% 12%}
+html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .cta .btn{border-radius:13px;font-size:13px;padding:10px 12px;min-height:44px}
+html[data-afit-page="index"] body.pilot-v2 .hero .reassure,html[data-afit-page="index"] body.pilot-v2 .hero .trust-line{font-size:12px;line-height:1.45;color:var(--muted)}
+@media(max-width:599px){
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w{row-gap:12px}
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero-photo>img{height:clamp(165px,24svh,220px);object-position:50% 7%}
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.hero-over h1{font-size:clamp(25px,7vw,31px)}
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.cta{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .cta .btn{white-space:normal;min-width:0;padding:10px 7px;font-size:12px}
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.proof div:nth-child(2){border-inline-end:0}
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.proof div:nth-child(-n+2){border-bottom:1px solid var(--afit-edge)}
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.proof div{padding:9px 8px}
+}
+@media(min-width:600px) and (max-width:899px){
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.hero-over h1{font-size:clamp(25px,4.2vw,36px)}
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero-photo>img{object-position:54% 30%}
+}
+/* Четыре однородные плитки. Содержание, ссылки и быстрые окна не меняются. */
+html[data-afit-page] .vr-hub{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+html[data-afit-page] .vr-hub .vr-card,
+html[data-afit-page] .vr-hub .vr-card.vr-paper,
+html[data-afit-page] .vr-hub .vr-card.vr-featured,
+html[data-afit-page] .vr-hub .vr-card.vr-progress{
+  color:var(--ink);background:var(--afit-glass)!important;border:1px solid var(--afit-edge)!important;
+  border-radius:var(--r-lg);box-shadow:var(--afit-sheen)!important;grid-column:auto;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:7px;
+  padding:13px 12px;min-height:168px;min-width:0;position:relative;text-align:left;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html[data-afit-page] .vr-hub .vr-card::after{content:"→";position:absolute;right:12px;top:16px;color:var(--amber);font:600 18px/1 var(--body)}
+html[data-afit-page] .vr-hub .vr-card .vr-graphic{
+  order:-3;position:static;transform:none;width:36px;height:36px;padding:6px;
+  border:1px solid rgba(163,208,182,.18);border-radius:12px;background:#a3d0b615;
+  color:var(--sage);flex:none;overflow:visible;align-self:start
+}
+html[data-afit-page] .vr-hub .vr-card .vr-card-label{
+  order:4;color:var(--sage);font:600 10px/1.3 var(--body);letter-spacing:.05em;margin-top:2px;
+}
+html[data-afit-page] .vr-hub .vr-card b{
+  order:-2;font:700 clamp(14px,4.1vw,17px)/1.18 var(--body);letter-spacing:-.02em;
+  overflow-wrap:normal;word-break:normal;hyphens:manual;max-width:100%;text-wrap:balance;
+}
+html[data-afit-page] .vr-hub .vr-card b br{display:none}
+html[data-afit-page] .vr-hub .vr-card .vr-card-detail{order:-1;font:400 11.5px/1.4 var(--body);color:var(--muted);min-width:0}
+html[data-afit-page] .vr-hub .vr-card .vr-card-go{order:3;margin-top:auto;display:block;color:var(--ink);font:600 11.5px/1.35 var(--body);white-space:normal}
+html[data-afit-page] .vr-hub .vr-card .vr-card-go::after{display:none}
+@media(min-width:700px){html[data-afit-page] .vr-hub{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}html[data-afit-page] .vr-hub .vr-card{padding:14px;min-height:172px}html[data-afit-page] .vr-hub .vr-card b{font-size:16px}}
+@media(min-width:1024px){html[data-afit-page] .vr-hub .vr-card{padding:17px;min-height:178px}html[data-afit-page] .vr-hub .vr-card b{font-size:18px}}
+@media(max-width:359px){html[data-afit-page] .vr-hub .vr-card{padding:11px 9px;gap:6px}html[data-afit-page] .vr-hub .vr-card b{font-size:14px}html[data-afit-page] .vr-hub .vr-card .vr-card-label{font-size:9px}}
+/* Каталог: видимые группы вместо массивных вложенных панелей; все 12 ссылок сохранены. */
+html[data-afit-page="index"] body.pilot-v2 #tools .tools-row {
+  display:grid!important;grid-template-columns:1fr!important;gap:16px!important;overflow:visible;scroll-snap-type:none;
+  margin:18px 0 0;padding:0;
+}
+html[data-afit-page="index"] body.pilot-v2 #tools .tools-row>.tool-group{
+  background:transparent;border:0!important;box-shadow:none;padding:0;margin:0;min-width:0;max-width:none;width:auto;
+}
+html[data-afit-page="index"] body.pilot-v2 #tools .tool-group>h3{
+  color:var(--sage);font-size:13px;letter-spacing:.035em;font-weight:650;margin:0 0 9px;
+}
+html[data-afit-page="index"] body.pilot-v2 #tools .tool-group>h3 svg{width:20px;height:20px}
+html[data-afit-page="index"] body.pilot-v2 #tools .tool-group .cat-grid{
+  margin:0;display:grid;grid-template-columns:1fr;gap:0;background:var(--afit-glass);
+  border:1px solid var(--afit-edge);border-radius:var(--r-lg);padding:0 12px;box-shadow:var(--afit-sheen)
+}
+html[data-afit-page="index"] body.pilot-v2 #tools .tool-group .cat{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-height:0;
+  padding:12px 25px 12px 2px;border:0;border-bottom:1px solid var(--afit-edge);
+  border-radius:0;background:transparent;box-shadow:none;min-width:0;
+}
+html[data-afit-page="index"] body.pilot-v2 #tools .tool-group .cat:last-child{border-bottom:0}
+html[data-afit-page="index"] body.pilot-v2 #tools .tool-group .cat::after{content:"›";color:var(--amber);position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:19px}
+html[data-afit-page="index"] body.pilot-v2 #tools .tool-group .cat b{font:650 15px/1.25 var(--body);hyphens:manual;overflow-wrap:break-word}
+html[data-afit-page="index"] body.pilot-v2 #tools .tool-group .cat span{font-size:12px;line-height:1.4;color:var(--muted)}
+html[data-afit-page="index"] #tools .swipe-hint{display:none!important}
+@media(min-width:700px){html[data-afit-page="index"] body.pilot-v2 #tools .tools-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(min-width:1024px){html[data-afit-page="index"] body.pilot-v2 #tools .tools-row{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* Единое оформление аналитических окон, без светлых прямоугольников. */
+html[data-afit-page] .vr-ring-box{
+  background:var(--afit-glass)!important;color:var(--ink);border:1px solid var(--afit-edge);
+  border-radius:var(--r-lg);box-shadow:var(--afit-sheen);
+}
+html[data-afit-page] .vr-ring-track{stroke:#42695b}
+html[data-afit-page] .vr-ring-p{stroke:#a9cfae}
+html[data-afit-page] .vr-ring-f{stroke:var(--amber)}
+html[data-afit-page] .vr-ring-c{stroke:#5da98a}
+html[data-afit-page] .vr-ring-vis circle{stroke-linecap:round}
+html[data-afit-page] .vr-ring-number b{color:var(--ink);font-family:var(--body);font-weight:700}
+html[data-afit-page] .vr-ring-number small,html[data-afit-page] .vr-ring-box>small{color:var(--muted)}
+html[data-afit-page] .vr-macros{
+  background:var(--afit-glass);border:1px solid var(--afit-edge);
+  border-radius:var(--r-lg);padding:4px 12px;gap:0;
+}
+html[data-afit-page] .vr-macro{background:transparent!important;border:0!important;border-bottom:1px solid var(--afit-edge)!important;padding:10px 0;border-radius:0;min-width:0}
+html[data-afit-page] .vr-macro:last-child{border-bottom:0!important}
+html[data-afit-page] .vr-macro input{background:#142f27e8!important;border-color:var(--afit-edge)!important;color:var(--ink);font-family:var(--body);font-size:16px}
+html[data-afit-page] .vr-dot-p{background:#a9cfae}html[data-afit-page] .vr-dot-f{background:var(--amber)}html[data-afit-page] .vr-dot-c{background:#5da98a}
+html[data-afit-page] .vr-modal{background:var(--afit-glass-solid)!important;border-color:var(--afit-edge)!important;color:var(--ink)}
+html[data-afit-page] .vr-modal-head h2{font-family:var(--body);font-weight:700}
+html[data-afit-page] .vr-modal::backdrop,html[data-afit-page] .how-dlg::backdrop{background:#071d168c}
+html[data-afit-page] .how-in{background:var(--afit-glass-solid);border:1px solid var(--afit-edge);border-radius:23px}
+html[data-afit-page] :is(.vr-muscle-figure,.vr-technique-details){background:var(--afit-inner);border-color:var(--afit-edge);border-radius:var(--r-md)}
+html[data-afit-page] .vr-muscle-buttons button{background:var(--afit-inner);border-color:var(--afit-edge)}
+/* Шапка и нижняя панель: те же иконки и обработчики, но одинаковая система размеров. */
+html[data-afit-page] .bar{background:rgba(17,42,36,.96)!important;border-bottom:1px solid var(--afit-edge)}
+html[data-afit-page] .bar .brand-text small{color:var(--muted)!important}
+html[data-afit-page] .bar .w{gap:10px}
+html[data-afit-page] .dock{background:rgba(14,32,27,.95)!important;border-top:1px solid var(--afit-edge)}
+html[data-afit-page] .dock .home-btn{font:600 10px/1.14 var(--body);gap:3px;min-width:0;color:var(--muted)}
+html[data-afit-page] .dock .home-btn>span{white-space:nowrap;letter-spacing:-.02em}
+html[data-afit-page] .dock .dock-glass{width:39px;height:32px;border:1px solid transparent;border-radius:12px;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;margin:0}
+html[data-afit-page] .dock .dock-glass svg{width:21px;height:21px;color:var(--sage);stroke-width:1.8}
+html[data-afit-page] .dock .home-btn[aria-current="page"],html[data-afit-page] .dock .home-btn[aria-expanded="true"]{color:var(--amber)}
+html[data-afit-page] .dock .home-btn[aria-current="page"] .dock-glass,html[data-afit-page] .dock .home-btn[aria-expanded="true"] .dock-glass{background:#f7bc541c;border:1px solid #f7bc5444}
+html[data-afit-page] .dock .home-btn[aria-current="page"] .dock-glass svg,html[data-afit-page] .dock .home-btn[aria-expanded="true"] .dock-glass svg{color:var(--amber)}
+html[data-afit-page] .dock .dock-afit .dock-afit-glass{width:35px;height:35px;border-radius:50%;margin:0;border:1px solid #f7bc5460;background:#f7bc5414;box-shadow:none;animation:none}
+html[data-afit-page] .dock .dock-afit span{font:600 10px/1.14 var(--body)}
+@media(max-width:359px){html[data-afit-page] .dock .home-btn,html[data-afit-page] .dock .dock-afit span{font-size:9px}}
+@media(min-width:600px){html[data-afit-page] .dock .home-btn,html[data-afit-page] .dock .dock-afit span{font-size:11px}}
+html[data-afit-page] .mnav-in,html[data-afit-page] .dd-panel{
+  background:var(--afit-glass-solid);border-color:var(--afit-edge);
+}
+html[data-afit-page] .mnav-in .mg,html[data-afit-page] .mnav-in .mg-links a,
+html[data-afit-page] .dd-panel .dd-link,html[data-afit-page] .dd-panel .dd-promo {
+  background:var(--afit-inner);border-color:var(--afit-edge)!important;border-radius:13px;
+}
+html[data-afit-page] .mg summary .ico,html[data-afit-page] .dd-promo .ico{color:var(--sage);stroke-width:1.8}
+html[data-afit-page] .mnav-in .mg summary{font-family:var(--body)}
+html[data-afit-page] .afit-window,html[data-afit-page] .afit-launch,html[data-afit-page] .afit-nudge{
+  --af-bg:#173529;--af-head:#25463a;--af-raise:#2d5142;
+  --af-edge:var(--afit-edge);--af-ink:var(--ink);--af-muted:var(--muted);--af-amber:var(--amber);--af-amber-ink:var(--amber-ink)
+}
+html[data-afit-page] .afit-window{background:var(--afit-glass-solid);box-shadow:0 24px 64px #0006,var(--afit-sheen);border-color:var(--afit-edge)}
+html[data-afit-page] .afit-title b{font:700 19px/1.2 var(--body)}
+html[data-afit-page] .afit-window header{background:#27483c;border-color:var(--afit-edge)}
+html[data-afit-page] .afit-tabs{background:#142f27;border:1px solid var(--afit-edge);border-radius:13px}
+html[data-afit-page] .afit-tabs button[aria-pressed=true]{color:var(--amber)}
+html[data-afit-page] .afit-close{border:1px solid var(--afit-edge);border-radius:13px}
+/* Инструменты внутри отдельного iframe Афиты: стили не затрагивают JS и данные. */
+html[data-afit-page="assistant-tools"] body{padding-bottom:0}
+html[data-afit-page="assistant-tools"] :is(.task-card,.recipe,.request-preview,.result,.card,.saved-item,.day,.meal,.report-card,.panel) {background:var(--afit-glass);border-color:var(--afit-edge);box-shadow:var(--afit-sheen);border-radius:var(--r-lg)}
+html[data-afit-page="assistant-tools"] :is(.tools-header,.task-card,.choice,.starter,.subtle,.btn-link,.write-alena){border-radius:13px;border-color:var(--afit-edge)}
+html[data-afit-page="assistant-tools"] :is(.primary,.write-alena,.btn-primary){background:var(--amber);color:var(--amber-ink)}
+html[data-afit-page="assistant-tools"] :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){background:#142f27e8;border-color:var(--afit-edge);border-radius:11px;color:var(--ink)}
+html[data-afit-page="assistant-tools"] .tools-header{background:var(--band)}
+/* Служебные страницы используют ту же палитру и кнопки. */
+html[data-afit-page="404"] body,html[data-afit-page="offline"] body{font-family:var(--body);padding:24px;min-height:100vh}
+html[data-afit-page="404"] main,html[data-afit-page="offline"] main{background:var(--afit-glass);border:1px solid var(--afit-edge);border-radius:var(--r-lg);padding:23px}
+html[data-afit-page="404"] main a,html[data-afit-page="offline"] button{background:var(--amber);color:var(--amber-ink);border-radius:13px;font-family:var(--body)}
+html[data-afit-page="offline"] main li a{background:var(--afit-inner);border-color:var(--afit-edge);border-radius:13px;color:var(--ink)}
+/* Размытие только у плавающих поверхностей. Без бесконечной анимации карточек. */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html[data-afit-page] .bar,html[data-afit-page] .dock{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+  html[data-afit-page]{--afit-glass:#203b33;--afit-inner:#29483e}
+  html[data-afit-page] body,html[data-afit-page="index"] body.pilot-v2{background:var(--bg)!important}
+  html[data-afit-page] :is(.bar,.dock,.mnav,.vr-modal,.afit-window,.vr-photo-label){backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--band)!important}
+}
+}
+
+@media screen {
+  /* У старого графического слоя отдельные правила для таймера с :not().
+     Единый размер и расположение теперь однозначны на всех ширинах. */
+  html[data-afit-page] .vr-hub .vr-card .vr-graphic {
+    position:static!important;inset:auto!important;transform:none!important;
+    width:36px!important;height:36px!important;max-width:36px!important;min-width:36px!important;
+  }
+  html[data-afit-page] .vr-hub .vr-card {padding-inline:12px!important}
+  @media(min-width:700px){html[data-afit-page] .vr-hub .vr-card{padding-inline:14px!important}}
+  @media(min-width:1024px){html[data-afit-page] .vr-hub .vr-card{padding-inline:17px!important}}
+  @media(max-width:359px){
+    html[data-afit-page] .vr-hub .vr-card{padding-inline:9px!important}
+    html[data-afit-page="index"] body.pilot-v2 .pswipe{margin-inline:-13px;padding-inline:13px;scroll-padding-inline:13px}
+    html[data-afit-page="index"] body.pilot-v2 #tools .tools-row{margin-inline:0;padding-inline:0}
+  }
+  html[data-afit-page] .mnav-in {
+    border:1px solid var(--afit-edge);border-radius:23px 23px 0 0;
+  }
+  html[data-afit-page] .mnav-in .mg {
+    padding:0!important;background:transparent;border:0!important;
+    border-bottom:1px solid var(--afit-edge)!important;border-radius:0;
+  }
+  html[data-afit-page] .mnav-in .mg summary{min-height:56px;padding:7px 0;font:650 16px/1.3 var(--body)}
+  html[data-afit-page] .mnav-in .mg-links a{background:var(--afit-inner);border-radius:12px}
+  html[data-afit-page="assistant-tools"] {--green:var(--ink)}
+  html[data-afit-page="assistant-tools"] .task-card,
+  html[data-afit-page="assistant-tools"] .task-card:first-child{
+    color:var(--ink);background:var(--afit-glass);border:1px solid var(--afit-edge);
+  }
+  html[data-afit-page="assistant-tools"] .task-card small,
+  html[data-afit-page="assistant-tools"] .task-card:first-child small{color:var(--muted);opacity:1}
+  html[data-afit-page="assistant-tools"] .task-card .task-ico,
+  html[data-afit-page="assistant-tools"] .task-card:first-child .task-ico{
+    color:var(--sage);background:#a3d0b615;border-color:#a3d0b624;border-radius:12px;box-shadow:none
+  }
+  html[data-afit-page="assistant-tools"] .task-card:first-child .task-ico .ac{stroke:var(--sage)}
+}
+@media screen and (min-width:1024px) and (max-width:1199px){
+  /* На границе ПК все исходные пункты и кнопки остаются видимыми. */
+  html[data-afit-page] .bar.g{padding-inline:16px}
+  html[data-afit-page] .bar .w{gap:6px}
+  html[data-afit-page] .bar .tnav{gap:3px;margin-right:4px}
+  html[data-afit-page] .bar .dd-btn{font-size:13.5px;gap:5px;padding-inline:5px}
+}
