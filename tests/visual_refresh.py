@@ -20,6 +20,8 @@ def test(browser):
         check(f'главная {width}: без переполнения',True,p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
         check(f'главная {width}: исходный каталог',12,p.locator('#tools .cat').count())
         check(f'главная {width}: быстрые карточки',4,p.locator('.vr-hub .vr-card').count())
+        check(f'стекло {width}: градиент карточки',True,p.locator('.vr-card').first.evaluate('(e)=>getComputedStyle(e).backgroundImage.includes("gradient")'))
+        check(f'стекло {width}: карточка без дорогого размытия', 'none', p.locator('.vr-card').first.evaluate('(e)=>getComputedStyle(e).backdropFilter'))
         if width>=900:
             check(f'главная {width}: заголовок рядом с фото',True,p.evaluate('document.querySelector(".hero-over").getBoundingClientRect().right<=document.querySelector(".hero-photo").getBoundingClientRect().left+1 && document.querySelector(".hero-over").getBoundingClientRect().top<document.querySelector(".hero .sub").getBoundingClientRect().top'))
         if width in (390,1366):
@@ -31,6 +33,8 @@ def test(browser):
         p.locator('[data-vr-calc-open]').click()
         dlg=p.locator('#vr-quick-calc')
         dlg.wait_for(state='visible')
+        check(f'стекло {width}: полупрозрачное окно',True,dlg.evaluate('(e)=>getComputedStyle(e).backgroundImage.includes("gradient")'))
+        check(f'стекло {width}: размытие под окном',True,dlg.evaluate('(e)=>!CSS.supports("backdrop-filter","blur(1px)") || getComputedStyle(e,"::backdrop").backdropFilter.includes("blur")'))
         check(f'диалог {width}: в пределах экрана',True,dlg.evaluate('(e)=>{let r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1}'))
         check(f'диалог {width}: нет суммы по умолчанию','0',dlg.locator('[data-ring-kcal]').inner_text())
         for ident,value in [('p','150'),('f','60'),('c','200')]:
