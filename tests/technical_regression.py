@@ -166,7 +166,11 @@ def t_performance(browser):
             p.wait_for_load_state('networkidle')
             p.evaluate('document.fonts.ready')
             metric=p.evaluate("""()=>({...window.__lab,domReady:performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd,
-              localFonts:document.fonts.check('17px "Golos Text"')&&document.fonts.check('700 32px "Unbounded"'),
+              localFonts:document.fonts.check('400 17px "Golos Text"','Тренировки ALENAFIT')&&
+                document.fonts.check('700 32px "Golos Text"','Станьте сильнее ALENAFIT')&&
+                [...document.fonts].some(f=>f.family.replace(/["']/g,'')==='Golos Text'&&f.status==='loaded')&&
+                getComputedStyle(document.body).fontFamily.includes('Golos Text')&&
+                getComputedStyle(document.querySelector('h1')).fontFamily.includes('Golos Text'),
               resources:performance.getEntriesByType('resource').length})""")
             samples.append({'width':width,'run':run+1,**metric})
             check(f'первый визит {width}/{run+1}: шрифты загружены',True,metric['localFonts'])
