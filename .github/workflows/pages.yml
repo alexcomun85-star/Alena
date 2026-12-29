@@ -78,6 +78,7 @@ jobs:
           retry python tests/audit_regression.py
           retry python tests/technical_regression.py
           retry python tests/mobile_feedback.py
+          retry python tests/visual_refresh.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
