@@ -12,7 +12,7 @@ def only_local(ctx):
     ctx.route('**/*', lambda r:r.continue_() if urlsplit(r.request.url).netloc==host else r.abort())
 
 def test(browser):
-    for width,height in ((320,740),(390,844),(768,900),(1024,768),(1366,900)):
+    for width,height in ((320,740),(390,844),(600,740),(700,760),(768,900),(899,820),(900,820),(1024,768),(1366,900)):
         ctx=browser.new_context(viewport={'width':width,'height':height},service_workers='block',reduced_motion='reduce')
         only_local(ctx)
         p=fresh(ctx,'index.html')
@@ -22,9 +22,16 @@ def test(browser):
         check(f'главная {width}: быстрые карточки',4,p.locator('.vr-hub .vr-card').count())
         check(f'стекло {width}: градиент карточки',True,p.locator('.vr-card').first.evaluate('(e)=>getComputedStyle(e).backgroundImage.includes("gradient")'))
         check(f'стекло {width}: карточка без дорогого размытия', 'none', p.locator('.vr-card').first.evaluate('(e)=>getComputedStyle(e).backdropFilter'))
-        if width>=900:
+        if width>=600:
             check(f'главная {width}: заголовок рядом с фото',True,p.evaluate('document.querySelector(".hero-over").getBoundingClientRect().right<=document.querySelector(".hero-photo").getBoundingClientRect().left+1 && document.querySelector(".hero-over").getBoundingClientRect().top<document.querySelector(".hero .sub").getBoundingClientRect().top'))
-        if width in (390,1366):
+        if 600<=width<=899:
+            check(f'Fold {width}: обе колонки занимают экран',True,p.evaluate("""() => {
+              const w=document.querySelector('.hero .w').getBoundingClientRect(), a=document.querySelector('.hero-over').getBoundingClientRect(), b=document.querySelector('.hero-photo').getBoundingClientRect(), c=document.querySelector('.hero .proof').getBoundingClientRect();
+              return a.width>=w.width*.45 && b.width>=w.width*.33 && Math.abs(a.left-w.left)<=3 && Math.abs(b.right-w.right)<=3 && Math.abs(c.width-w.width)<=3 && Math.abs(a.top-b.top)<12;
+            }"""))
+            check(f'Fold {width}: нет лишних колонок',2,p.locator('.hero .w').evaluate('(e)=>getComputedStyle(e).gridTemplateColumns.trim().split(/\\s+/).length'))
+            check(f'Fold {width}: подсказка не перекрывает заголовок','none',p.locator('.afit-nudge').evaluate('(e)=>getComputedStyle(e).display'))
+        if width in (390,700,768,1366):
             check(f'главная {width}: запись на первом экране',True,p.locator('.hero .cta .btn-main').evaluate('(e)=>e.getBoundingClientRect().bottom <= (innerWidth<1024?document.querySelector(".dock").getBoundingClientRect().top:innerHeight)+1'))
             p.screenshot(path=str(OUT/f'visual-hero-{width}.png'))
         p.locator('.vr-hub').scroll_into_view_if_needed()
@@ -62,7 +69,17 @@ def test(browser):
         ctx.close()
     ctx=browser.new_context(viewport={'width':390,'height':844},service_workers='block',reduced_motion='reduce')
     only_local(ctx)
-    p=fresh(ctx,'kalorii.html')
+    p=fresh(ctx,'index.html')
+    for width in (700,390):
+        p.set_viewport_size({'width':width,'height':844})
+        p.wait_for_function(f'innerWidth=={width}')
+        check(f'раскрытие/складывание {width}: без переполнения',True,p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
+        check(f'раскрытие/складывание {width}: корректное расположение',True,p.evaluate("""() => {
+            const t=document.querySelector('.hero-over').getBoundingClientRect(),f=document.querySelector('.hero-photo').getBoundingClientRect();
+            return innerWidth>=600 ? t.right<=f.left+1 : f.bottom<=t.top+1 && Math.abs(t.width-f.width)<=3;
+        }"""))
+    p.goto(BASE+'kalorii.html')
+    p.wait_for_selector('#fQ')
     p.fill('#fQ','яблоко')
     p.locator('#fRes .fr').first.click()
     p.fill('#fG','200')
