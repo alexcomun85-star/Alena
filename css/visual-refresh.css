@@ -268,3 +268,51 @@ body.pilot-v2.design-pilot .hero .w>.proof div {
   .vr-card.vr-paper,.vr-ring-box {background:#e9eadc!important;}
   .vr-macro,.vr-macro input,.vr-close {background:#244936!important;}
 }
+
+
+/* Fold / планшеты: явная сетка без неявной второй колонки от старого pilot-review.
+   На раскрытии фото справа, текст и запись слева; статистика занимает обе колонки. */
+@media(min-width:600px) and (max-width:899px) {
+  body.pilot-v2.design-pilot .hero {padding-block:16px 28px;}
+  body.pilot-v2.design-pilot .hero .w {
+    display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+    grid-template-rows:auto auto auto auto auto auto;
+    column-gap:clamp(16px,3vw,24px);row-gap:12px;align-items:start;
+  }
+  body.pilot-v2.design-pilot .hero .w>.hero-over {
+    grid-column:1;grid-row:1;align-self:start;margin:0;padding:4px 0 0;
+    min-width:0;max-width:none;gap:10px;
+  }
+  body.pilot-v2.design-pilot .hero .w>.hero-over h1 {
+    font-size:clamp(25px,4.2vw,36px);line-height:1.15;max-width:none;
+    overflow-wrap:break-word;hyphens:manual;
+  }
+  body.pilot-v2.design-pilot .hero .w>.hero-photo {
+    grid-column:2;grid-row:1/6;align-self:stretch;width:100%;
+    height:100%;min-height:310px;margin:0;border-radius:22px;
+  }
+  body.pilot-v2.design-pilot .hero .w>.hero-photo>img {
+    width:100%;height:100%;min-height:310px;max-height:none;
+    aspect-ratio:auto;object-fit:cover;object-position:52% 36%;
+  }
+  body.pilot-v2.design-pilot .hero .w>.sub {
+    grid-column:1;grid-row:2;max-width:none;font-size:15px;line-height:1.5;
+  }
+  body.pilot-v2.design-pilot .hero .w>.cta {
+    grid-column:1;grid-row:3;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;
+  }
+  body.pilot-v2.design-pilot .hero .w>.cta .btn {
+    width:100%;min-width:0;min-height:44px;padding:12px 10px;white-space:normal;
+  }
+  body.pilot-v2.design-pilot .hero .w>.reassure {grid-column:1;grid-row:4;}
+  body.pilot-v2.design-pilot .hero .w>.trust-line {grid-column:1;grid-row:5;max-width:none;}
+  body.pilot-v2.design-pilot .hero .w>.proof {
+    grid-column:1/-1;grid-row:6;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:2px;
+  }
+  body.pilot-v2.design-pilot .hero .w>.proof div {min-width:0;overflow-wrap:break-word;padding:10px;}
+  .vr-photo-label {left:10px;bottom:10px;max-width:calc(100% - 20px);padding:8px 10px;}
+  .vr-photo-label b {font-size:14px;}
+  .vr-photo-label small {font-size:11px;}
+  /* Не закрывать важный текст главной всплывающей подсказкой на Fold. */
+  body.pilot-v2.design-pilot .afit-nudge {display:none!important;}
+}
