@@ -2,9 +2,11 @@
    Страницы: сначала сеть (чтобы обновления приходили сразу), без сети — сохранённая копия,
    а если копии нет — страница «Нет интернета». Данные журналов (localStorage) кеш не затрагивает.
    Стили, скрипты, картинки: сначала из кэша, в фоне обновляются. */
-const VERSION = 'alenafit-release-20261102-v76-plan-fit';
+const VERSION = 'alenafit-release-20261229-v77-visual';
 // CSS/JS адреса совпадают с подключениями страниц, включая версию кэша.
 const CORE = [
+  "./css/visual-refresh.css?v=20261229visual1",
+  "./js/visual-refresh.js?v=20261229visual1",
   "./css/pilot-review.css?v=2",
   "./js/pilot-phone.js?v=2",
   "./js/pilot-anchor.js?v=1",

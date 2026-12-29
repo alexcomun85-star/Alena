@@ -1,0 +1,95 @@
+"""Проверка нового графического слоя: размеры, окна, графика, исходные ссылки."""
+import os
+from pathlib import Path
+from urllib.parse import urlsplit
+from playwright.sync_api import sync_playwright
+from regression import BASE, check, RESULTS, fresh
+
+OUT=Path('qa-output')
+OUT.mkdir(exist_ok=True)
+def only_local(ctx):
+    host=urlsplit(BASE).netloc
+    ctx.route('**/*', lambda r:r.continue_() if urlsplit(r.request.url).netloc==host else r.abort())
+
+def test(browser):
+    for width,height in ((320,740),(390,844),(768,900),(1024,768),(1366,900)):
+        ctx=browser.new_context(viewport={'width':width,'height':height},service_workers='block',reduced_motion='reduce')
+        only_local(ctx)
+        p=fresh(ctx,'index.html')
+        p.evaluate('document.fonts.ready')
+        check(f'главная {width}: без переполнения',True,p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
+        check(f'главная {width}: исходный каталог',12,p.locator('#tools .cat').count())
+        check(f'главная {width}: быстрые карточки',4,p.locator('.vr-hub .vr-card').count())
+        if width>=900:
+            check(f'главная {width}: заголовок рядом с фото',True,p.evaluate('document.querySelector(".hero-over").getBoundingClientRect().right<=document.querySelector(".hero-photo").getBoundingClientRect().left+1 && document.querySelector(".hero-over").getBoundingClientRect().top<document.querySelector(".hero .sub").getBoundingClientRect().top'))
+        if width in (390,1366):
+            check(f'главная {width}: запись на первом экране',True,p.locator('.hero .cta .btn-main').evaluate('(e)=>e.getBoundingClientRect().bottom <= (innerWidth<1024?document.querySelector(".dock").getBoundingClientRect().top:innerHeight)+1'))
+            p.screenshot(path=str(OUT/f'visual-hero-{width}.png'))
+        p.locator('.vr-hub').scroll_into_view_if_needed()
+        if width in (390,1366):
+            p.screenshot(path=str(OUT/f'visual-tools-{width}.png'))
+        p.locator('[data-vr-calc-open]').click()
+        dlg=p.locator('#vr-quick-calc')
+        dlg.wait_for(state='visible')
+        check(f'диалог {width}: в пределах экрана',True,dlg.evaluate('(e)=>{let r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1}'))
+        check(f'диалог {width}: нет суммы по умолчанию','0',dlg.locator('[data-ring-kcal]').inner_text())
+        for ident,value in [('p','150'),('f','60'),('c','200')]:
+            dlg.locator('#vr-quick-'+ident).fill(value)
+        check(f'диалог {width}: 150/60/200 = 1940',1940,int(''.join(dlg.locator('[data-ring-kcal]').inner_text().split())))
+        dlg.locator('#vr-quick-c').fill('230')
+        check(f'диалог {width}: изменяемый расчёт',2060,int(''.join(dlg.locator('[data-ring-kcal]').inner_text().split())))
+        if width in (390,1366):
+            p.screenshot(path=str(OUT/f'visual-calc-{width}.png'))
+        dlg.locator('#vr-quick-c').fill('-1')
+        check(f'диалог {width}: отрицательный ввод запрещён','—',dlg.locator('[data-ring-kcal]').inner_text())
+        p.keyboard.press('Escape')
+        dlg.wait_for(state='hidden')
+        check(f'диалог {width}: возвращён фокус',True,p.locator('[data-vr-calc-open]').evaluate('(e)=>document.activeElement===e'))
+        check(f'диалог {width}: не записывает данные',None,p.evaluate("localStorage.getItem('food_v1')"))
+        p.locator('[data-vr-muscles-open]').click()
+        m=p.locator('#vr-muscles')
+        m.wait_for(state='visible')
+        m.locator('[data-choice="glutes"]').click()
+        check(f'мышцы {width}: выбор виден','glutes',m.locator('.vr-muscles').get_attribute('data-active'))
+        if width==390:p.screenshot(path=str(OUT/'visual-muscles-390.png'))
+        p.keyboard.press('Escape')
+        m.wait_for(state='hidden')
+        check(f'главная {width}: JS без ошибок',[],p._errors)
+        ctx.close()
+    ctx=browser.new_context(viewport={'width':390,'height':844},service_workers='block',reduced_motion='reduce')
+    only_local(ctx)
+    p=fresh(ctx,'kalorii.html')
+    p.fill('#fQ','яблоко')
+    p.locator('#fRes .fr').first.click()
+    p.fill('#fG','200')
+    p.click('#fAdd')
+    r=p.locator('.vr-live-ring')
+    r.wait_for(state='visible')
+    check('дневник: график показывает исходные калории',p.locator('#dTot b').first.inner_text(),r.locator('[data-ring-kcal]').inner_text())
+    check('дневник: доли берутся из существующей шкалы',3,r.locator('[data-ring]').count())
+    p.locator('#den').scroll_into_view_if_needed()
+    p.screenshot(path=str(OUT/'visual-real-diary-390.png'))
+    p.goto(BASE+'servisy.html')
+    p.wait_for_function("typeof Tehnika !== 'undefined'")
+    p.evaluate('Tehnika.open("prised","Приседания с собственным весом",document.getElementById("wGen"))')
+    details=p.locator('.how-dlg .vr-technique-details')
+    details.wait_for(state='visible')
+    details.locator('summary').click()
+    details.locator('[data-choice="glutes"]').click()
+    check('техника: интерактивная схема внутри исходного окна','glutes',details.locator('.vr-muscles').get_attribute('data-active'))
+    check('техника: текстовые подсказки сохранены',3,p.locator('.how-copy li').count())
+    p.keyboard.press('Escape')
+    p.evaluate('Tehnika.open("planka","Планка на предплечьях",document.getElementById("wGen"))')
+    p.wait_for_function('!document.querySelector(".how-dlg .vr-technique-details")')
+    check('техника: подсветка приседа не переносится на планку',0,p.locator('.how-dlg .vr-technique-details').count())
+    p.keyboard.press('Escape')
+    ctx.close()
+
+if __name__=='__main__':
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=os.environ.get('ALENAFIT_CHROMIUM'))
+        test(browser)
+        browser.close()
+    passed=sum(ok for ok,*_ in RESULTS)
+    print(f'Графический слой: {passed} из {len(RESULTS)} проверок пройдены')
+    raise SystemExit(0 if passed==len(RESULTS) else 1)
