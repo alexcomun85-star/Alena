@@ -50,7 +50,7 @@ html[data-afit-page] .tabs [role=tab][aria-selected=true] {
 html[data-afit-page] :is(.btn-line,.tbtn.ghost,.toc a,.task-shortcuts a,.cal-list a,.zal-toggle) {
   background:var(--afit-inner);border:1px solid var(--afit-edge);box-shadow:var(--afit-sheen);color:var(--ink);
 }
-html[data-afit-page] .tbtn{font-size:14px;min-height:44px;padding:9px 14px}
+html[data-afit-page] .tbtn{font-size:14px;min-height:48px;padding:9px 14px}
 html[data-afit-page] :is(.field input:not([type=checkbox]):not([type=radio]):not([type=file]),.field select,.field textarea,textarea:not([hidden])) {
   background:#142f27e8;border:1px solid var(--afit-edge);border-radius:11px;
   color:var(--ink);font-family:var(--body);min-width:0;
