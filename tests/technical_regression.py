@@ -148,6 +148,10 @@ def t_static():
     # The new illustrated quiz intentionally changes markup, not the questions or scoring.
     from bs4 import BeautifulSoup
     soup=BeautifulSoup(s,'html.parser')
+    expected_order=['hero','about','trust','who','limits','zachem','how','coaching-demo','plans','quiz','tools','research','faq','start']
+    actual_order=[sec.get('id') or ('hero' if 'hero' in sec.get('class',[]) else 'trust' if 'atelier-trust' in sec.get('class',[]) else '?') for sec in soup.select('main > section')]
+    check('главная: согласованный порядок разделов',expected_order,actual_order)
+    check('главная: быстрый доступ к инструментам',True,soup.select_one('.hero a[href="#tools"]') is not None)
     quiz=soup.select_one('#quiz')
     choices=[(i['id'],i['name'],i['value'],quiz.select_one('label[for="'+i['id']+'"]').get_text(strip=True)) for i in quiz.select('input[type=radio]')]
     check('анкета: неизменные варианты', '6d7097a3ca19ee291d694edde6f3c25feadd637806b68c855891e3db54eadde6',hashlib.sha256(json.dumps(choices,ensure_ascii=False).encode()).hexdigest())
