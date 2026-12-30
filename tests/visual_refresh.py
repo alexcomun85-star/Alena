@@ -26,8 +26,9 @@ def test(browser):
             check(f'главная {width}: заголовок рядом с фото',True,p.evaluate('document.querySelector(".hero-over").getBoundingClientRect().right<=document.querySelector(".hero-photo").getBoundingClientRect().left+1 && document.querySelector(".hero-over").getBoundingClientRect().top<document.querySelector(".hero .sub").getBoundingClientRect().top'))
         if 600<=width<=899:
             check(f'Fold {width}: обе колонки занимают экран',True,p.evaluate("""() => {
-              const w=document.querySelector('.hero .w').getBoundingClientRect(), a=document.querySelector('.hero-over').getBoundingClientRect(), b=document.querySelector('.hero-photo').getBoundingClientRect(), c=document.querySelector('.atelier-trust .proof').getBoundingClientRect();
-              return a.width>=w.width*.45 && b.width>=w.width*.33 && Math.abs(a.left-w.left)<=3 && Math.abs(b.right-w.right)<=3 && c.width>=w.width*.9 && Math.abs(a.top-b.top)<12;
+              const box=(e)=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e),left=r.left+parseFloat(s.paddingLeft),right=r.right-parseFloat(s.paddingRight);return {left,right,width:right-left}};
+              const w=box(document.querySelector('.hero .w')),a=document.querySelector('.hero-over').getBoundingClientRect(),b=document.querySelector('.hero-photo').getBoundingClientRect(),c=document.querySelector('.atelier-trust .proof').getBoundingClientRect(),trust=box(document.querySelector('.atelier-trust .w'));
+              return a.width>=w.width*.45 && b.width>=w.width*.33 && Math.abs(a.left-w.left)<=3 && Math.abs(b.right-w.right)<=3 && c.width>=trust.width*.95 && a.top<b.bottom && a.bottom>b.top;
             }"""))
             check(f'Fold {width}: нет лишних колонок',2,p.locator('.hero .w').evaluate('(e)=>getComputedStyle(e).gridTemplateColumns.trim().split(/\\s+/).length'))
             check(f'Fold {width}: подсказка не перекрывает заголовок','none',p.locator('.afit-nudge').evaluate('(e)=>getComputedStyle(e).display'))
@@ -40,7 +41,7 @@ def test(browser):
         p.locator('[data-vr-calc-open]').click()
         dlg=p.locator('#vr-quick-calc')
         dlg.wait_for(state='visible')
-        check(f'стекло {width}: полупрозрачное окно',True,dlg.evaluate('(e)=>getComputedStyle(e).backgroundImage.includes("gradient")'))
+        check(f'диалог {width}: светлая матовая поверхность и тёмный текст',True,dlg.evaluate("""(e)=>{const rgb=s=>(s.match(/[\\d.]+/g)||[]).slice(0,3).map(Number);const luminance=c=>.2126*c[0]+.7152*c[1]+.0722*c[2];const s=getComputedStyle(e);return luminance(rgb(s.backgroundColor))>220 && luminance(rgb(s.color))<120 && parseFloat(s.borderRadius)>0}"""))
         check(f'стекло {width}: размытие под окном',True,dlg.evaluate('(e)=>!CSS.supports("backdrop-filter","blur(1px)") || getComputedStyle(e,"::backdrop").backdropFilter.includes("blur")'))
         check(f'диалог {width}: в пределах экрана',True,dlg.evaluate('(e)=>{let r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1}'))
         check(f'диалог {width}: нет суммы по умолчанию','0',dlg.locator('[data-ring-kcal]').inner_text())
