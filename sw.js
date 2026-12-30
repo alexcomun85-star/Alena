@@ -2,9 +2,17 @@
    Страницы: сначала сеть (чтобы обновления приходили сразу), без сети — сохранённая копия,
    а если копии нет — страница «Нет интернета». Данные журналов (localStorage) кеш не затрагивает.
    Стили, скрипты, картинки: сначала из кэша, в фоне обновляются. */
-const VERSION = 'alenafit-release-20261230-v84-desktop';
+const VERSION = 'alenafit-release-20261230-v85-nexa';
 // CSS/JS адреса совпадают с подключениями страниц, включая версию кэша.
 const CORE = [
+  "./css/nexa.css?v=1",
+  "./js/nexa-mode.js?v=1",
+  "./js/nexa.js?v=1",
+  "./mode.html",
+  "./nexa.html",
+  "./img/nexa/mark.svg",
+  "./img/nexa/strength.webp",
+  "./img/nexa/strength-small.webp",
   "./css/atelier-desktop.css?v=1",
   "./css/atelier-holiday.css?v=1",
   "./js/atelier-holiday.js?v=1",

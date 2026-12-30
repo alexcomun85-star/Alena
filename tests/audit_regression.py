@@ -118,7 +118,7 @@ def t_tabs(browser):
     ctx.route('**/data/*.json', lambda r: r.fulfill(json={
         'updated': '2026-10-27', 'items': [{'title': 'Материал', 'text': 'Пост', 'link': 'https://example.com', 'date': '2026-10-27'}]}))
     p = ctx.new_page()
-    p.goto(BASE)
+    p.goto(BASE + "index.html?mode=alenafit")
     p.wait_for_load_state('networkidle')
     if not p.locator('#tab-ch').count():
         # с 01.11.2026 новости убраны с главной: проверяем, что путь к ним остался в меню
@@ -180,7 +180,7 @@ def t_offline(browser):
     ctx = browser.new_context(viewport={'width': 390, 'height': 844})
     local_only(ctx)
     p = ctx.new_page()
-    p.goto(BASE)
+    p.goto(BASE + "index.html?mode=alenafit")
     p.wait_for_function('navigator.serviceWorker.controller !== null', timeout=60000)
     ctx.set_offline(True)
     for path in ['progress.html', 'kalorii.html', 'vozvrat.html', 'servisy.html']:
@@ -203,7 +203,7 @@ def t_afit(browser):
     # Test the panel and fallback without authentication or paid API calls.
     ctx.route('https://assistant.alenafit.com/**', lambda route: route.fulfill(status=200, content_type='text/html', body='<p>Тестовый чат</p>'))
     p=ctx.new_page()
-    p.goto(BASE)
+    p.goto(BASE + "index.html?mode=alenafit")
     check('Афит: панель закрыта до нажатия', False, p.is_visible('#afit-window'))
     check('Афит: чат не загружается заранее', None, p.locator('#afit-window iframe[title="Чат с Афитой"]').get_attribute('src'))
     for width,height in [(320,740),(390,844),(768,900),(1200,900)]:
