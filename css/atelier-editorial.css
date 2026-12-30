@@ -65,7 +65,10 @@ html[data-afit-page="index"] #start .invite-portrait{background:#eeebe2!importan
    translate:0 var(--at-card-y,0px);opacity:var(--at-card-opacity,1);
    transition:translate .24s cubic-bezier(.2,.7,.25,1),opacity .24s ease;
  }
- html.at-scroll-ready[data-afit-page] .at-motion-item:focus-within{translate:none;opacity:1;transition:none}
+ /* Keep hit targets stationary, including during pointer-down and keyboard focus. Decorative artwork still moves separately. */
+ html.at-scroll-ready[data-afit-page] .at-motion-item:is(a,button,form,fieldset,details,summary,label,[tabindex],[role=button]),
+ html.at-scroll-ready[data-afit-page] .at-motion-item:has(a[href],button,input,select,textarea,summary,[tabindex],[role=button]){translate:none!important;transition:opacity .24s ease}
+ html.at-scroll-ready[data-afit-page] .at-motion-item:focus-within{opacity:1;transition:none}
  html.at-scroll-ready[data-afit-page] .at-motion-item:is(.at-profile-photo,.at-teaser-photo){opacity:1}
 }
 @media(prefers-reduced-motion:reduce),print{
