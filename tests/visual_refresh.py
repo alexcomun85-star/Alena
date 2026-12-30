@@ -108,10 +108,33 @@ def test(browser):
     p.keyboard.press('Escape')
     ctx.close()
 
+def seasonal(browser):
+    from datetime import datetime, timezone
+    for width in (320,390,700,1366):
+        ctx=browser.new_context(viewport={'width':width,'height':844},service_workers='block',reduced_motion='reduce')
+        only_local(ctx)
+        p=ctx.new_page()
+        p.clock.set_fixed_time(datetime(2026,12,30,12,tzinfo=timezone.utc))
+        p.goto(BASE+'index.html')
+        p.locator('.at-holiday-sprig').wait_for(state='visible')
+        p.wait_for_function('document.querySelector(".at-holiday-sprig").naturalWidth>0')
+        p.evaluate('document.fonts.ready')
+        check(f'Новогодний декор {width}: три снежинки и пять огоньков',(3,5),(p.locator('.at-holiday-snow').count(),p.locator('.at-holiday-light').count()))
+        check(f'Новогодний декор {width}: не перехватывает нажатия',True,p.locator('.at-holiday').evaluate('(e)=>[e,...e.querySelectorAll("*")].every(n=>getComputedStyle(n).pointerEvents==="none")'))
+        check(f'Новогодний декор {width}: без переполнения',True,p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
+        if width in (390,700):p.screenshot(path=str(OUT/f'holiday-{width}.png'))
+        # Period ends at 00:00 Moscow on 15 January; no decoration or layout change after.
+        p.clock.set_fixed_time(datetime(2027,1,14,21,tzinfo=timezone.utc))
+        p.reload()
+        check(f'Новогодний декор {width}: автоматически отключён',0,p.locator('.at-holiday').count())
+        check(f'Новогодний декор {width}: снята тема',False,p.evaluate('document.documentElement.classList.contains("at-newyear")'))
+        ctx.close()
+
 if __name__=='__main__':
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.environ.get('ALENAFIT_CHROMIUM'))
         test(browser)
+        seasonal(browser)
         browser.close()
     passed=sum(ok for ok,*_ in RESULTS)
     print(f'Графический слой: {passed} из {len(RESULTS)} проверок пройдены')
