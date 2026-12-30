@@ -18,23 +18,23 @@ def test(browser):
         p=fresh(ctx,'index.html')
         p.evaluate('document.fonts.ready')
         check(f'главная {width}: без переполнения',True,p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
-        check(f'главная {width}: исходный каталог',12,p.locator('#tools .cat').count())
-        check(f'главная {width}: быстрые карточки',4,p.locator('.vr-hub .vr-card').count())
-        check(f'стекло {width}: градиент карточки',True,p.locator('.vr-card').first.evaluate('(e)=>getComputedStyle(e).backgroundImage.includes("gradient")'))
-        check(f'стекло {width}: карточка без дорогого размытия', 'none', p.locator('.vr-card').first.evaluate('(e)=>getComputedStyle(e).backdropFilter'))
+        check(f'главная {width}: исходный каталог',24,p.locator('#tools .cat').count())
+        check(f'главная {width}: быстрые карточки',4,p.locator('.atelier-hub .atelier-piece').count())
+        check(f'графика {width}: градиент карточки',True,p.locator('.atelier-weights').first.evaluate('(e)=>getComputedStyle(e).backgroundImage.includes("gradient")'))
+        check(f'графика {width}: карточка без дорогого размытия', 'none', p.locator('.atelier-weights').first.evaluate('(e)=>getComputedStyle(e).backdropFilter'))
         if width>=600:
             check(f'главная {width}: заголовок рядом с фото',True,p.evaluate('document.querySelector(".hero-over").getBoundingClientRect().right<=document.querySelector(".hero-photo").getBoundingClientRect().left+1 && document.querySelector(".hero-over").getBoundingClientRect().top<document.querySelector(".hero .sub").getBoundingClientRect().top'))
         if 600<=width<=899:
             check(f'Fold {width}: обе колонки занимают экран',True,p.evaluate("""() => {
-              const w=document.querySelector('.hero .w').getBoundingClientRect(), a=document.querySelector('.hero-over').getBoundingClientRect(), b=document.querySelector('.hero-photo').getBoundingClientRect(), c=document.querySelector('.hero .proof').getBoundingClientRect();
-              return a.width>=w.width*.45 && b.width>=w.width*.33 && Math.abs(a.left-w.left)<=3 && Math.abs(b.right-w.right)<=3 && Math.abs(c.width-w.width)<=3 && Math.abs(a.top-b.top)<12;
+              const w=document.querySelector('.hero .w').getBoundingClientRect(), a=document.querySelector('.hero-over').getBoundingClientRect(), b=document.querySelector('.hero-photo').getBoundingClientRect(), c=document.querySelector('.atelier-trust .proof').getBoundingClientRect();
+              return a.width>=w.width*.45 && b.width>=w.width*.33 && Math.abs(a.left-w.left)<=3 && Math.abs(b.right-w.right)<=3 && c.width>=w.width*.9 && Math.abs(a.top-b.top)<12;
             }"""))
             check(f'Fold {width}: нет лишних колонок',2,p.locator('.hero .w').evaluate('(e)=>getComputedStyle(e).gridTemplateColumns.trim().split(/\\s+/).length'))
             check(f'Fold {width}: подсказка не перекрывает заголовок','none',p.locator('.afit-nudge').evaluate('(e)=>getComputedStyle(e).display'))
         if width in (390,700,768,1366):
-            check(f'главная {width}: запись на первом экране',True,p.locator('.hero .cta .btn-main').evaluate('(e)=>e.getBoundingClientRect().bottom <= (innerWidth<1024?document.querySelector(".dock").getBoundingClientRect().top:innerHeight)+1'))
+            check(f'главная {width}: запись на первом экране',True,p.locator('.hero .cta .btn-main:not(.atelier-train-start)').evaluate('(e)=>e.getBoundingClientRect().bottom <= (innerWidth<1024?document.querySelector(".dock").getBoundingClientRect().top:innerHeight)+1'))
             p.screenshot(path=str(OUT/f'visual-hero-{width}.png'))
-        p.locator('.vr-hub').scroll_into_view_if_needed()
+        p.locator('.atelier-hub').scroll_into_view_if_needed()
         if width in (390,1366):
             p.screenshot(path=str(OUT/f'visual-tools-{width}.png'))
         p.locator('[data-vr-calc-open]').click()
@@ -76,7 +76,7 @@ def test(browser):
         check(f'раскрытие/складывание {width}: без переполнения',True,p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
         check(f'раскрытие/складывание {width}: корректное расположение',True,p.evaluate("""() => {
             const t=document.querySelector('.hero-over').getBoundingClientRect(),f=document.querySelector('.hero-photo').getBoundingClientRect();
-            return innerWidth>=600 ? t.right<=f.left+1 : f.bottom<=t.top+1 && Math.abs(t.width-f.width)<=3;
+            return innerWidth>=600 ? t.right<=f.left+1 : t.bottom<=f.top+1 && Math.abs(t.width-f.width)<=3;
         }"""))
     p.goto(BASE+'kalorii.html')
     p.wait_for_selector('#fQ')
@@ -100,6 +100,7 @@ def test(browser):
     check('техника: интерактивная схема внутри исходного окна','glutes',details.locator('.vr-muscles').get_attribute('data-active'))
     check('техника: текстовые подсказки сохранены',3,p.locator('.how-copy li').count())
     p.keyboard.press('Escape')
+    p.locator('.how-dlg').wait_for(state='hidden')
     p.evaluate('Tehnika.open("planka","Планка на предплечьях",document.getElementById("wGen"))')
     p.wait_for_function('!document.querySelector(".how-dlg .vr-technique-details")')
     check('техника: подсветка приседа не переносится на планку',0,p.locator('.how-dlg .vr-technique-details').count())

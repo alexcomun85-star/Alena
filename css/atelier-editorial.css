@@ -1,0 +1,171 @@
+/* Editorial finish. Dark green is an accent, not a large UI surface. */
+html[data-afit-page] :is(.nut-img,.rc-img,.kz-img,.gsit-img){
+ background:#f4f0e7!important;border-radius:12px;box-shadow:none!important;
+}
+html[data-afit-page] :is(.nut-img,.rc-img) img{
+ display:block;border-radius:inherit;
+}
+html[data-afit-page] .nut-img img{height:100%;width:100%;object-fit:cover}
+html[data-afit-page] :is(.field input[type="date"],.field input[type="time"]){color-scheme:only light}
+/* Titanium casing and ceramic stopwatch; retained gold progress accents. */
+html[data-afit-page="index"] body.pilot-v2 .phone{
+ background:linear-gradient(150deg,#d6d4cb,#9fa49d 47%,#e3e1d8 69%,#b5b8ae)!important;
+ color:#183d2d;box-shadow:0 0 0 1px #949b91,0 24px 40px #514f3931!important;
+}
+html[data-afit-page="index"] body.pilot-v2 .phone .ph-screen{color:#254a37}
+html[data-afit-page] .atelier-dial{
+ background:radial-gradient(ellipse at 37% 20%,#fffefa,#eee9da 70%,#dedbce)!important;
+ border-color:#b0a99a!important;box-shadow:inset 0 1px 9px #746a402f,0 0 0 1px #d1a85b!important;color:#233c32!important;
+}
+html[data-afit-page] .atelier-dial :is(.atelier-dial-inner,.atelier-timer-link,.atelier-timer-link b,.atelier-phase,.atelier-time){color:#263f33!important}
+html[data-afit-page] .atelier-dial .at-tick-track{stroke:#859387a6}
+html[data-afit-page] #iT .atelier-ticks #edTimerArc{stroke:#a66c17!important}
+html[data-afit-page] #iT[data-phase=rest] .atelier-ticks #edTimerArc{stroke:#3e7960!important}
+html[data-afit-page] .atelier-reset{background:#e7e8df!important;color:#244c37!important;border:1px solid #bdc5b6!important}
+html[data-afit-page] .atelier-transport button{box-shadow:0 3px 8px #51452d26!important}
+/* Original photography; no gold mats, glossy stickers, halos or fake framing. */
+html[data-afit-page="index"] body.pilot-v2 #about>.w{background:#faf8f2!important;border-color:#e0dbd1!important;box-shadow:none!important}
+html[data-afit-page="index"] body.pilot-v2 #about .at-profile-photo{
+ background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;overflow:visible;max-width:430px!important;
+}
+html[data-afit-page="index"] body.pilot-v2 #about .at-profile-photo img{
+ border-radius:5px!important;filter:brightness(1.025) contrast(1.01)!important;box-shadow:none!important;object-position:center 35%;
+}
+html[data-afit-page="index"] body.pilot-v2 #about .at-profile-photo figcaption{
+ border-bottom:1px solid #d2cec3;padding:12px 0 10px;color:#323c34;font-weight:650;letter-spacing:-.015em;font-size:15px;
+}
+html[data-afit-page="index"] body.pilot-v2 #about .at-profile-photo figcaption span{color:#6b6a60;font-size:13px;letter-spacing:0}
+html[data-afit-page="index"] body.pilot-v2 #about .about-text>p.muted{
+ color:#56534b;background:none!important;border:0!important;border-left:2px solid #a9997a!important;border-radius:0!important;padding:3px 0 3px 13px;
+}
+html[data-afit-page="index"] body.pilot-v2 #about .creds{background:#fffdf8;border:0;border-top:1px solid #dcd7ca;border-radius:0;padding:15px 0 0}
+html[data-afit-page="index"] body.pilot-v2 #about .creds div{padding-left:0}
+html[data-afit-page="index"] body.pilot-v2 #about .creds div::before{display:none}
+html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo{
+ background:#faf8f3!important;border:0!important;border-top:1px solid #d6d1c6!important;border-bottom:1px solid #d6d1c6!important;
+ border-radius:0!important;box-shadow:none!important;padding:18px 0!important;gap:14px 18px;
+}
+html[data-afit-page="index"] body.pilot-v2 #zachem .at-teaser-photo{
+ padding:0!important;border:0!important;border-radius:4px!important;background:none!important;box-shadow:none!important;overflow:hidden;aspect-ratio:.88;
+}
+html[data-afit-page="index"] body.pilot-v2 #zachem .at-teaser-photo img{
+ border-radius:4px!important;filter:brightness(1.06) saturate(.93)!important;
+}
+html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo h2{font-size:clamp(21px,5vw,30px)!important;color:#253830;letter-spacing:-.045em}
+html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo h2 em{color:#253830!important}
+html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo .pilot-btn{
+ background:#eae7de!important;color:#283f33!important;border-color:#d2cbb9!important;
+ border-radius:8px!important;box-shadow:none!important;min-height:48px!important;
+}
+html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo:hover .pilot-btn{background:#e3d8c1!important}
+html[data-afit-page="index"] #start .invite-portrait{background:#eeebe2!important;border-radius:5px!important;overflow:hidden}
+/* A single scroll system, reversible and inexpensive. Never hide controls or content. */
+@media(prefers-reduced-motion:no-preference){
+ html.at-scroll-ready[data-afit-page] .at-motion-item{
+   translate:0 var(--at-card-y,0px);opacity:var(--at-card-opacity,1);
+   transition:translate .24s cubic-bezier(.2,.7,.25,1),opacity .24s ease;
+ }
+ html.at-scroll-ready[data-afit-page] .at-motion-item:focus-within{translate:none;opacity:1;transition:none}
+ html.at-scroll-ready[data-afit-page] .at-motion-item:is(.at-profile-photo,.at-teaser-photo){opacity:1}
+}
+@media(prefers-reduced-motion:reduce),print{
+ html[data-afit-page] .at-motion-item{translate:none!important;opacity:1!important;transition:none!important}
+}
+@media(min-width:600px){
+ html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo{padding:24px 0!important;gap:12px 36px}
+ html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo h2{font-size:clamp(27px,3.8vw,38px)!important}
+ html[data-afit-page="index"] body.pilot-v2 #about .at-profile-photo img{aspect-ratio:4/5!important}
+}
+@media(max-width:359px){
+ html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo{grid-template-columns:minmax(0,1fr) 116px!important;gap:12px!important}
+ html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo h2{font-size:20px!important}
+}
+/* Interactive states used only after opening an instrument. */
+html[data-afit-page] .vr-macro input{background:#fffefa!important;color:#263f33!important;border-color:#c5cec1!important}
+html[data-afit-page] :is(.vr-muscle-buttons button,.vr-muscle-buttons button[aria-pressed="true"]){
+ background:#f0f1eb!important;color:#294938!important;border-color:#c7d3c4!important;
+}
+html[data-afit-page] .vr-muscle-buttons button[aria-pressed="true"]{background:#e1ebdf!important;border-color:#819f87!important}
+html[data-afit-page] .opts input:checked+label{background:#e1e9dc!important;color:#254b37!important;border-color:#779980!important}
+html[data-afit-page="assistant-tools"] :is(button,.choice,.mode-picker label,.chip,.hint,.nutrition-advice,.macro-targets,.week-day,.recipe,.sci,.request-preview){
+ background:#fffdf8;color:#284334;border-color:#d2d9c9;
+}
+html[data-afit-page="assistant-tools"] :is(.primary,.write-alena,.btn-primary){background:#ebb95f!important;color:#263d30!important;border-color:#cfa457}
+html[data-afit-page="assistant-tools"] :is(.choice:has(input:checked),.mode-picker label:has(input:checked),.voice[aria-pressed=true]){
+ background:#e2ebdf!important;color:#244b35!important;border-color:#829d82!important;
+}
+html[data-afit-page="assistant-tools"] :is(.hint,.macro-targets,.nutrition-advice,.sci){background:#eef0e7!important;color:#304939!important;border-color:#c7d3c5}
+html[data-afit-page="assistant-tools"] .nutrition-advice:is(.level-1,.level-2){background:#faf1de!important;color:#5d4b2c!important;border-color:#d6b47c!important}
+html[data-afit-page="assistant-tools"] .recipe :is(p,li){color:#4b5b4f}
+html[data-afit-page="assistant-tools"] .recipe details{border-color:#d7d8cd}
+html[data-afit-page="assistant-tools"] .recipe ol.plan b{color:#855519}
+html[data-afit-page="assistant-tools"] .toast button{background:#fffdf8;color:#31533b;border-color:#b4c8b5}
+html[data-afit-page="assistant-tools"] .tools-header button{color:#365544;background:none!important}
+html[data-afit-page] .gc-zoom>span{background:#f8f4ea!important;color:#294737!important;border-color:#d2dbd0}
+html[data-afit-page] .hand-art{background:#f6f2e8!important}
+html[data-afit-page="recepty"] .rc-img{aspect-ratio:4/3;background:#eee9df!important}
+html[data-afit-page="recepty"] .rc-img img{object-fit:cover;object-position:50% 45%;height:100%}
+/* A date is a reading aid, not a dark badge. Neutral light tiles with high-contrast digits. */
+html[data-afit-page="index"] body.pilot-v2 #groups .slots{gap:9px}
+html[data-afit-page="index"] body.pilot-v2 #groups .slot{
+ display:grid;grid-template-columns:minmax(64px,auto) minmax(0,1fr);align-items:center;gap:12px;
+ background:#f7f5ef!important;border:1px solid #e1ddd1;border-radius:12px;padding:11px 13px;
+}
+html[data-afit-page="index"] body.pilot-v2 #groups .slot .day{
+ width:66px;min-width:66px;height:61px;min-height:61px;aspect-ratio:auto;padding:5px 7px;
+ background:#fffdf7!important;border:1px solid #d8d2c3;border-radius:8px;box-shadow:none!important;
+}
+html[data-afit-page="index"] body.pilot-v2 #groups .slot .day span{display:grid;gap:5px;justify-items:center;color:#213c32!important}
+html[data-afit-page="index"] body.pilot-v2 #groups .slot .day small{color:#85602c!important;font:650 11px/1 var(--body);letter-spacing:.075em}
+html[data-afit-page="index"] body.pilot-v2 #groups .slot .day b{color:#254136!important;font:750 19px/1.15 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+html[data-afit-page="index"] body.pilot-v2 #groups .slot p{margin:0;min-width:0;line-height:1.45}
+html[data-afit-page="index"] body.pilot-v2 #groups .slot p strong{font-size:16px}
+html[data-afit-page="index"] body.pilot-v2 #groups .slot p span{color:#52665b!important;font-size:13.5px}
+html[data-afit-page="index"] body.pilot-v2 #groups .pricepair span{background:#f7f5ef!important;border:1px solid #e1ddd1;color:#2d4034}
+html[data-afit-page="index"] body.pilot-v2 #groups .cal{background:#faf8f2!important;border-color:#ded8c9!important}
+html[data-afit-page] .steps3 li::before{background:#eae5d9!important;color:#385347!important;border:1px solid #d7d0bf}
+html[data-afit-page] .chipbtn:hover{background:#e8eee3!important;color:#254c37!important}
+@media(min-width:600px) and (max-width:899px){
+ html[data-afit-page="index"] body.pilot-v2 #groups .slots{grid-template-columns:1fr!important}
+}
+@media(min-width:900px){
+ html[data-afit-page="index"] body.pilot-v2 #groups .slot{grid-template-columns:minmax(64px,auto) minmax(0,1fr)}
+}
+html[data-afit-page] #tools .atelier-weights .atelier-action{
+ background:#fff9ee!important;color:#31473a!important;border:1px solid #d5c5ab!important;
+}
+html[data-afit-page] #tools .atelier-weights .atelier-action span{color:#966221!important}
+/* Larger portraits: use the available screen, preserve the face and keep text separate. */
+html[data-afit-page="index"] body.pilot-v2 #about .at-profile-photo{
+ max-width:520px!important;width:100%!important;
+}
+html[data-afit-page="index"] body.pilot-v2 #about .at-profile-photo img{
+ width:100%!important;height:auto!important;aspect-ratio:4/4.8!important;object-fit:cover!important;
+ object-position:center 34%!important;filter:none!important;
+}
+html[data-afit-page="index"] body.pilot-v2 #zachem .at-teaser-photo img{
+ filter:none!important;object-position:center 31%!important;
+}
+@media(max-width:599px){
+ html[data-afit-page="index"] body.pilot-v2 #about .at-profile-photo{max-width:100%!important}
+ html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto auto;gap:12px!important;
+ }
+ html[data-afit-page="index"] body.pilot-v2 #zachem .at-teaser-photo{
+  grid-column:1;grid-row:1;max-width:none!important;width:100%!important;aspect-ratio:4/3;
+ }
+ html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo h2{
+  grid-column:1;grid-row:2;font-size:clamp(23px,6.8vw,32px)!important;line-height:1.15;text-wrap:balance;
+ }
+ html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo .lede{grid-column:1;grid-row:3}
+ html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo .pilot-btn{grid-column:1;grid-row:4}
+}
+@media(min-width:600px){
+ html[data-afit-page="index"] body.pilot-v2 #about .about{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;column-gap:clamp(20px,4vw,48px)}
+ html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo{grid-template-columns:minmax(0,1.02fr) minmax(0,.88fr)!important;gap:12px 28px}
+ html[data-afit-page="index"] body.pilot-v2 #zachem .at-teaser-photo{width:100%!important;max-width:340px!important;aspect-ratio:1/1}
+}
+@media(min-width:1024px){
+ html[data-afit-page="index"] body.pilot-v2 #zachem .at-teaser-photo{max-width:360px!important}
+}

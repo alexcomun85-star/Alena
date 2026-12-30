@@ -1,0 +1,45 @@
+/* ALENAFIT uses its own light theme; opt out of supported automatic dark color conversion. */
+:root,html[data-afit-page]{color-scheme:only light!important}
+html[data-afit-page] body{color-scheme:only light!important}
+@media screen and (prefers-reduced-motion:no-preference){
+/* Scroll-linked graphic motion is reversible; controls and text never leave their layout. */
+.at-section-art,.at-category-art .at-object,.atelier-weight-object,.atelier-timer-brass,.atelier-macro-art,.atelier-journal-art{
+ translate:0 var(--at-shift,0px);rotate:var(--at-rotation,0deg);
+ transition:translate .18s cubic-bezier(.2,.75,.25,1),rotate .18s cubic-bezier(.2,.75,.25,1);
+}
+html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.hero-photo>img{translate:0 var(--at-shift,0px);transition:translate .18s cubic-bezier(.2,.75,.25,1)}
+/* Symmetric entrance and exit: same distance/scale and easing, no hard hiding until finish. */
+html[data-afit-page] :is(.vr-modal[open],.how-dlg[open]){animation:atModalIn .42s cubic-bezier(.22,1,.36,1) both!important}
+html[data-afit-page] :is(.vr-modal[open],.how-dlg[open])::backdrop{animation:atBackdrop .42s ease both!important}
+html[data-afit-page] :is(.vr-modal.vr-closing[open],.how-dlg.vr-closing[open]){animation:atModalOut .35s cubic-bezier(.4,0,.7,.2) both!important}
+html[data-afit-page] :is(.vr-modal.vr-closing[open],.how-dlg.vr-closing[open])::backdrop{animation:atBackdrop .35s ease reverse both!important}
+@keyframes atModalIn{from{opacity:.2;transform:translateY(20px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes atModalOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(20px) scale(.94)}}
+@keyframes atBackdrop{from{opacity:0}to{opacity:1}}
+@media(max-width:599px){
+ html[data-afit-page] :is(.vr-modal[open],.how-dlg[open]){animation:atSheetIn .46s cubic-bezier(.22,1,.36,1) both!important}
+ html[data-afit-page] :is(.vr-modal.vr-closing[open],.how-dlg.vr-closing[open]){animation:atSheetOut .35s cubic-bezier(.4,0,.7,.2) both!important}
+}
+@keyframes atSheetIn{from{opacity:.18;transform:translateY(64px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes atSheetOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(64px) scale(.985)}}
+html[data-afit-page] .menu-open .mnav{animation:atMenuFade .44s ease both}
+html[data-afit-page] .menu-open .mnav-in{animation:atMenuIn .47s cubic-bezier(.22,1,.36,1) both}
+html[data-afit-page] .menu-open .mnav.menu-closing{animation:atMenuFade .37s ease reverse both!important;pointer-events:none}
+html[data-afit-page] .menu-open .mnav.menu-closing .mnav-in{animation:atMenuOut .37s cubic-bezier(.4,0,.7,.2) both!important}
+@keyframes atMenuFade{from{opacity:0}to{opacity:1}}
+@keyframes atMenuIn{from{transform:translateY(64px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes atMenuOut{from{transform:none;opacity:1}to{transform:translateY(64px);opacity:0}}
+html[data-afit-page] .dd.open .dd-grid{animation:atDropIn .38s cubic-bezier(.22,1,.36,1) both}
+html[data-afit-page] .dd.dd-closing .dd-grid{animation:atDropOut .33s cubic-bezier(.4,0,.7,.2) both;pointer-events:none}
+@keyframes atDropIn{from{opacity:0;transform:translateY(-12px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes atDropOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-12px) scale(.985)}}
+html[data-afit-page] .afit-window.is-opening{animation:afitOpen .48s cubic-bezier(.22,1,.36,1) both}
+html[data-afit-page] .afit-window.is-closing{animation:afitClose .34s cubic-bezier(.4,0,.7,.2) both}
+@media(max-width:599px){
+ html[data-afit-page] .afit-window.is-opening{animation:afitSheetIn .48s cubic-bezier(.22,1,.36,1) both}
+ html[data-afit-page] .afit-window.is-closing{animation:afitSheetOut .37s cubic-bezier(.4,0,.7,.2) both}
+}
+}
+@media(prefers-reduced-motion:reduce){
+ .at-section-art,.at-category-art .at-object,.atelier-weight-object,.atelier-timer-brass,.atelier-macro-art,.atelier-journal-art{translate:none!important;rotate:none!important;transition:none!important}
+}

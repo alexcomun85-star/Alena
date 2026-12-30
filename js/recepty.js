@@ -35,7 +35,7 @@
     return t?'<h3>Как посчитано</h3><p class="small">'+t.trim()+'</p>':''}
   var box=document.getElementById('rcList');if(!box)return;
   box.innerHTML=R.map(function(r){var n=calc(r);return '<article class="rc" id="'+r.id+'">'+
-    '<figure class="rc-img"><img src="img/recepty/'+r.img+'.webp" alt="Иллюстрация: '+r.t.toLowerCase()+'" width="640" height="640" loading="lazy"></figure>'+
+    '<figure class="rc-img"><img src="img/editorial/recepty/'+r.img+'.webp" alt="Иллюстрация: '+r.t.toLowerCase()+'" width="640" height="640" loading="lazy"></figure>'+
     '<div class="rc-body"><div class="rc-tags">'+r.tags.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div><h2>'+r.t+'</h2>'+
     '<p class="rc-meta">'+r.time+' · '+(r.serv===1?'1 порция':r.serv+' порции')+'</p>'+
     '<div class="rc-nums"><div><b>'+n.p+' г</b><span>белка</span></div><div><b>'+n.k+'</b><span>ккал</span></div><div><b>'+n.f+' / '+n.c+'</b><span>жиры / угл., г</span></div></div>'+

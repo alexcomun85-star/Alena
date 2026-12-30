@@ -44,9 +44,9 @@
  function origin(){const l=(previous&&previous.getBoundingClientRect().width?previous:launch).getBoundingClientRect(),p=panel.getBoundingClientRect();
   panel.style.setProperty('--ox',Math.round(l.left+l.width/2-p.left)+'px');panel.style.setProperty('--oy',Math.round(l.top+l.height/2-p.top)+'px')}
 
- function finish(){panel.hidden=true;panel.inert=false;panel.classList.remove('is-closing');panel.style.removeProperty('transform');panel.style.removeProperty('transition');document.body.classList.remove('afit-chat-open');previous.focus()}
+ function finish(){panel.classList.remove('is-opening');panel.hidden=true;panel.inert=false;panel.classList.remove('is-closing');panel.style.removeProperty('transform');panel.style.removeProperty('transition');document.body.classList.remove('afit-chat-open');previous.focus()}
  function hide(immediate=false){if(panel.hidden||panel.classList.contains('is-closing'))return;document.querySelectorAll('[data-open-afit]').forEach(b=>b.setAttribute('aria-expanded','false'));panel.inert=true;
-  if(immediate||reduced.matches)finish();else{panel.classList.add('is-closing');closingTimer=setTimeout(finish,phone.matches?260:220)}}
+  if(immediate||reduced.matches)finish();else{panel.classList.add('is-closing');closingTimer=setTimeout(finish,phone.matches?390:360)}}
  function show(event){clearTimeout(closingTimer);hideNudge();panel.inert=false;panel.classList.remove('is-closing');previous=event.currentTarget;panel.hidden=false;
   document.body.classList.add('afit-chat-open');document.querySelectorAll('[data-open-afit]').forEach(b=>b.setAttribute('aria-expanded',String(b===previous||b===launch&&previous===launch)));
   if(!frame.getAttribute('src')){frame.src='https://assistant.alenafit.com/?embed=1';if(loading)loading.hidden=false;
