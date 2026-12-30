@@ -230,6 +230,7 @@ def t_afit(browser):
         check('Афит: ссылка резервного открытия '+str(width), 'https://assistant.alenafit.com/', p.locator('.afit-fallback a').get_attribute('href'))
         p.screenshot(path=str(OUT / f'afit-{width}.png'))
         p.keyboard.press('Escape')
+        p.locator('#afit-window').wait_for(state='hidden')
         check('Афит: Escape закрывает панель '+str(width), False, p.is_visible('#afit-window'))
         check('Афит: возврат фокуса '+str(width), True, p.locator(sel).evaluate('(e)=>document.activeElement===e'))
     ctx.close()

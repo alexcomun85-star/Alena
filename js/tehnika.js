@@ -48,7 +48,10 @@
     if(!dlg){dlg=document.createElement('dialog');dlg.className='how-dlg';dlg.setAttribute('aria-label','Техника упражнения');
       dlg.innerHTML='<div class="how-in"><button type="button" class="how-x" aria-label="Закрыть">×</button><img alt="" width="720" height="960"><div class="how-copy"></div><p class="small">Общая схема техники. Сомневаетесь, что делаете правильно, — снимите подход на видео и пришлите Алёне, напишите мне в Telegram.</p></div>';
       document.body.appendChild(dlg);
-      dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('.how-x'))dlg.close()});
+      function closeHow(){if(!dlg.open||dlg.classList.contains('vr-closing'))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){dlg.close();return}
+        dlg.classList.add('vr-closing');setTimeout(function(){if(dlg.open)dlg.close();dlg.classList.remove('vr-closing')},370)}
+      dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('.how-x'))closeHow()});
+      dlg.addEventListener('cancel',function(e){e.preventDefault();closeHow()});
       dlg.addEventListener('close',function(){if(dlg._from)try{dlg._from.focus()}catch(e){}})}
     var img=dlg.querySelector('img');img.src='img/tehnika/'+s+'.webp';img.alt='Техника: '+name+' — положения тела на иллюстрации. Текстовые подсказки ниже.';
     dlg.querySelector('.how-copy').innerHTML='<h3>'+esc(name)+'</h3><ol>'+C[s][0].map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol><p><b>Частая ошибка:</b> '+esc(C[s][1])+'.</p>';

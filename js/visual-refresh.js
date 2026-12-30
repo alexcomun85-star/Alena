@@ -36,7 +36,7 @@
       if(matchMedia('(prefers-reduced-motion: reduce)').matches){dlg.close();return;}
       dlg.classList.add('vr-closing');
       // Keep the native dialog modal until the short closing animation completes.
-      setTimeout(()=>{if(dlg.open)dlg.close();dlg.classList.remove('vr-closing')},170);
+      setTimeout(()=>{if(dlg.open)dlg.close();dlg.classList.remove('vr-closing')},370);
     };
     dlg.addEventListener('cancel',event=>{event.preventDefault();close()});
     dlg.querySelector('.vr-close').addEventListener('click',close);

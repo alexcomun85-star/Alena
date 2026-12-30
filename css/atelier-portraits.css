@@ -1,0 +1,125 @@
+/* Portraits: original photography, warm gallery mat, separate readable copy. */
+html[data-afit-page="index"] body.pilot-v2 #about>.w{
+ background:linear-gradient(150deg,#fffefa,#f6f1e7)!important;
+ border-color:#ddd5c5!important;box-shadow:0 14px 36px #896b4010!important;
+}
+html[data-afit-page="index"] body.pilot-v2 #about .about{
+ display:grid;grid-template-columns:minmax(0,1fr)!important;gap:18px;margin-top:15px;align-items:start;
+}
+html[data-afit-page="index"] body.pilot-v2 #about .at-profile-photo{
+ width:100%;max-width:420px!important;max-height:none!important;height:auto!important;aspect-ratio:auto!important;
+ margin:0 auto;padding:12px 12px 0;background:linear-gradient(135deg,#f1dec0,#faf2e3 65%,#ead1a8);
+ border:1px solid #dfccaa;border-radius:24px 24px 15px 15px;overflow:hidden;
+ box-shadow:0 14px 26px #876a3b1f;display:grid;grid-template-columns:1fr;gap:0;
+}
+html[data-afit-page="index"] body.pilot-v2 #about .at-profile-photo:before,
+html[data-afit-page="index"] body.pilot-v2 #about .at-profile-photo:after{display:none}
+html[data-afit-page="index"] body.pilot-v2 #about .at-profile-photo img{
+ display:block;width:100%;height:clamp(190px,58vw,320px)!important;
+ aspect-ratio:auto!important;object-fit:cover;object-position:center 32%;
+ -webkit-mask-image:none!important;mask-image:none!important;border-radius:16px 16px 6px 6px;
+ filter:brightness(1.035) saturate(.93);transform:none!important;
+}
+.at-profile-photo figcaption{
+ display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px;
+ color:#284435;font-size:15px;font-weight:700;line-height:1.3;padding:12px 2px;
+}
+.at-profile-photo figcaption span{font-size:12px;font-weight:500;color:#705a40}
+html[data-afit-page="index"] body.pilot-v2 #about .about-text{display:grid;gap:12px;min-width:0;align-content:start}
+html[data-afit-page="index"] body.pilot-v2 #about .about-text>p{
+ font-size:16px;line-height:1.57;max-width:65ch;margin:0!important;grid-column:auto;grid-row:auto;
+ color:#343d35;
+}
+html[data-afit-page="index"] body.pilot-v2 #about .about-text>p.muted{
+ background:#fff9ed;border:1px solid #e7d8bd;border-left:3px solid #c28b3a;border-radius:4px 13px 13px 4px;
+ padding:12px 14px;color:#6c5331;font-size:15px;line-height:1.5
+}
+html[data-afit-page="index"] body.pilot-v2 #about .creds{
+ grid-column:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:3px 0 0;
+ background:#fffdf9;border:1px solid #e1d9c8;border-radius:16px;padding:14px;
+}
+html[data-afit-page="index"] body.pilot-v2 #about .creds h3{
+ grid-column:1/-1;margin:0 0 7px!important;color:#253b2d;font:700 17px/1.3 var(--body);
+}
+html[data-afit-page="index"] body.pilot-v2 #about .creds div{
+ position:relative;display:grid;gap:3px;border:0;border-top:1px solid #ebe5d9!important;padding:11px 0 10px 17px;
+ color:#333d34;font-size:14px;font-weight:600;line-height:1.36;text-wrap:pretty;min-width:0;
+}
+html[data-afit-page="index"] body.pilot-v2 #about .creds div::before{
+ content:"";position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:50%;background:#c28b3a;
+}
+html[data-afit-page="index"] body.pilot-v2 #about .creds span{color:#6e6b60;font-size:13px;font-weight:400;line-height:1.35;text-align:left}
+html[data-afit-page="index"] body.pilot-v2 #zachem>.w{margin-inline:0!important;max-width:1100px;padding:0!important}
+html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,118px)!important;grid-template-rows:auto auto auto;
+ align-items:center;gap:12px 14px;padding:16px!important;min-height:0!important;
+ color:#273b2f;background:linear-gradient(140deg,#fffefa,#f6eddd)!important;
+ border:1px solid #e0cfb2!important;border-radius:23px!important;box-shadow:0 12px 30px #82643819!important;text-decoration:none;
+}
+html[data-afit-page="index"] body.pilot-v2 #zachem .at-teaser-photo{
+ grid-column:2;grid-row:1;position:relative;display:grid;place-items:center;aspect-ratio: .88;
+ padding:6px;margin:0;width:100%;min-width:0;isolation:isolate;
+ border-radius:19px 19px 7px 19px;background:linear-gradient(140deg,#f0c980,#f6e6c8 65%,#d6aa65);
+ box-shadow:0 7px 13px #89663321;
+}
+html[data-afit-page="index"] body.pilot-v2 #zachem .at-teaser-photo img{
+ width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;aspect-ratio:auto!important;
+ display:block;position:static!important;object-fit:cover;object-position:50% 30%;border-radius:14px 14px 4px 14px!important;
+ -webkit-mask-image:none!important;mask-image:none!important;filter:brightness(1.10) saturate(.88)!important;
+ transition:transform .5s cubic-bezier(.22,1,.36,1);transform-origin:center;
+}
+html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo h2{
+ grid-column:1;grid-row:1;margin:0!important;padding:0!important;color:#263a2e;font-size:clamp(20px,5.4vw,29px)!important;
+ line-height:1.15;letter-spacing:-.035em;text-wrap:balance;max-width:none;
+}
+html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo h2 em{
+ color:#926121!important;font-style:normal;font-weight:inherit;
+}
+html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo .lede{
+ grid-column:1/-1;grid-row:2;margin:0!important;font-size:15px!important;line-height:1.5;color:#495047;max-width:58ch;
+}
+html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo .pilot-btn{
+ grid-column:1/-1;grid-row:3;margin:2px 0 0!important;min-height:48px;display:flex;align-items:center;justify-content:center;
+ color:#263829!important;background:linear-gradient(150deg,#ffda89,#efaf48)!important;border:1px solid #d9ab5d!important;
+ border-radius:12px!important;font-size:15px;font-weight:700;box-shadow:0 6px 14px #c9954929!important;
+}
+html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo:focus-visible{outline:3px solid #a96d1a;outline-offset:4px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo:hover .at-teaser-photo img{transform:scale(1.035)}
+}
+@media(min-width:600px){
+ html[data-afit-page="index"] body.pilot-v2 #about .about{grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr)!important;gap:20px 28px;margin-top:20px}
+ html[data-afit-page="index"] body.pilot-v2 #about .at-profile-photo{position:relative;max-width:100%!important;padding:13px 13px 0}
+ html[data-afit-page="index"] body.pilot-v2 #about .at-profile-photo img{height:auto!important;aspect-ratio:4/4.8!important;object-position:center 30%}
+ html[data-afit-page="index"] body.pilot-v2 #about .creds{grid-template-columns:1fr;gap:0}
+ html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo{
+  grid-template-columns:minmax(0,1fr) minmax(140px,.62fr)!important;gap:12px 26px;padding:24px!important;
+ }
+ html[data-afit-page="index"] body.pilot-v2 #zachem .at-teaser-photo{grid-column:2;grid-row:1/4;max-width:232px;justify-self:end;padding:9px;aspect-ratio:.98}
+ html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo h2{font-size:clamp(25px,4vw,38px)!important;align-self:end}
+ html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo .lede{grid-column:1;font-size:16px!important}
+ html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo .pilot-btn{grid-column:1;width:max-content;min-width:180px;padding:12px 24px;align-self:start}
+}
+@media(min-width:1024px){
+ html[data-afit-page="index"] body.pilot-v2 #about .about{gap:32px 48px;align-items:center}
+ html[data-afit-page="index"] body.pilot-v2 #about .creds{grid-template-columns:1fr 1fr;column-gap:14px}
+ html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo{padding:30px 40px!important;grid-template-columns:minmax(0,1fr) minmax(0,.65fr)!important}
+ html[data-afit-page="index"] body.pilot-v2 #zachem .at-teaser-photo{max-width:265px}
+}
+@media(max-width:359px){
+ html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo{grid-template-columns:minmax(0,1fr) minmax(0,108px)!important;gap:10px;padding:13px!important}
+ html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo h2{font-size:19px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-afit-page="index"] body.pilot-v2 #zachem .at-teaser-photo img{transition:none!important;transform:none!important}
+}
+
+/* Fold/tablet: credentials span the whole panel; avoid unused space under the portrait. */
+@media(min-width:600px){
+ html[data-afit-page="index"] body.pilot-v2 #about .about{align-items:start;grid-template-rows:auto auto auto;row-gap:14px}
+ html[data-afit-page="index"] body.pilot-v2 #about .about-text{display:contents}
+ html[data-afit-page="index"] body.pilot-v2 #about .at-profile-photo{grid-column:1;grid-row:1/3;align-self:center}
+ html[data-afit-page="index"] body.pilot-v2 #about .about-text>p:first-child{grid-column:2;grid-row:1;align-self:end}
+ html[data-afit-page="index"] body.pilot-v2 #about .about-text>p.muted{grid-column:2;grid-row:2;align-self:start}
+ html[data-afit-page="index"] body.pilot-v2 #about .creds{grid-column:1/-1;grid-row:3;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:19px}
+}

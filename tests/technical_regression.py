@@ -96,8 +96,9 @@ def t_ui(browser):
     check('мобильное меню: Tab остаётся в меню', True, p.evaluate("!!document.activeElement.closest('#mnav')"))
     p.keyboard.press('Escape')
     check('мобильное меню: Escape возвращает фокус', 'dockMenu', p.evaluate('document.activeElement.id'))
+    p.locator('#mnav').wait_for(state='hidden')
     check('мобильное меню: фон снова доступен', False, p.locator('main').evaluate('(e)=>e.inert'))
-    check('каталог: сохранены все 12 инструментов', 12, p.locator('#tools .cat').count())
+    check('каталог: все 24 инструмента доступны', 24, p.locator('#tools .cat').count())
     # с 01.11.2026 группы инструментов видны сразу (лента на телефоне), отдельной навигации нет
     for href in ['#tools-train', '#tools-food', '#tools-progress']:
         check('каталог: группа '+href+' существует', 1, p.locator(href).count())
@@ -119,11 +120,13 @@ def t_ui(browser):
         p.evaluate('(s)=>Tehnika.open(s,Tehnika.list[s][0],document.getElementById("wGen"))', slug)
         check('техника '+slug+': три текстовые подсказки', 3, p.locator('.how-copy li').count())
         p.keyboard.press('Escape')
+        p.locator('.how-dlg').wait_for(state='hidden')
     p.evaluate('Tehnika.open("prised","Приседания с собственным весом",document.getElementById("wGen"))')
     p.locator('.how-in img').wait_for(state='visible')
     p.wait_for_function("document.querySelector('.how-in img').complete")
     p.screenshot(path=str(OUT/'technical-technique.png'))
     p.keyboard.press('Escape')
+    p.locator('.how-dlg').wait_for(state='hidden')
     check('техника: фокус возвращается', 'wGen', p.evaluate('document.activeElement.id'))
     p.goto(BASE+'servisy.html#dnevnik')
     p.locator('.diary-transfer summary').click()
@@ -138,10 +141,18 @@ def t_ui(browser):
 def t_static():
     s=Path('index.html').read_text()
     # Офферные блоки: редакция главной 01.11.2026 + значок Telegram на кнопках (откат — ветка rollback-2026-10-31).
-    protected={'plans': '12a1cc79d518cd27f8935e82466da71d1e169a4df478023bc23cb8bb2ad40f57', 'quiz': '0267ad7fe7b7765d62f6292c258d47622895d8c7ca9cef1b70b2f33f948f11fb', 'faq': '480f5b4fb80e682cb3490d2c8174dd130353d621c392fff7e7ae25cdcaa49953', 'start': 'a75b44d7a1056715965f28beaa88dc21dbf77afcbad4e3e4af6f626e1d6b2b69'}
+    protected={'plans': '12a1cc79d518cd27f8935e82466da71d1e169a4df478023bc23cb8bb2ad40f57', 'faq': '480f5b4fb80e682cb3490d2c8174dd130353d621c392fff7e7ae25cdcaa49953', 'start': 'a75b44d7a1056715965f28beaa88dc21dbf77afcbad4e3e4af6f626e1d6b2b69'}
     for name,digest in protected.items():
         block=re.search('<section[^>]*id="'+name+'".*?</section>',s,re.S)[0]
         check('оффер сохранён: '+name,digest,hashlib.sha256(block.encode()).hexdigest())
+    # The new illustrated quiz intentionally changes markup, not the questions or scoring.
+    from bs4 import BeautifulSoup
+    soup=BeautifulSoup(s,'html.parser')
+    quiz=soup.select_one('#quiz')
+    choices=[(i['id'],i['name'],i['value'],quiz.select_one('label[for="'+i['id']+'"]').get_text(strip=True)) for i in quiz.select('input[type=radio]')]
+    check('анкета: неизменные варианты', '6d7097a3ca19ee291d694edde6f3c25feadd637806b68c855891e3db54eadde6',hashlib.sha256(json.dumps(choices,ensure_ascii=False).encode()).hexdigest())
+    scoring=next(x.get_text() for x in soup.select('script:not([src])') if "var form=document.getElementById('quizForm')" in x.get_text())
+    check('анкета: неизменная логика', '08aeb82ae8b61c9dfffc6416b36082accb77cf1383880abb6895a31ac6ed900c',hashlib.sha256(scoring.encode()).hexdigest())
     for p in Path('.').glob('*.html'):
         check('нет внешних Google Fonts: '+p.name,False,'fonts.googleapis.com' in p.read_text())
     css=Path('css/fonts.css').read_text()
