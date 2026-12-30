@@ -177,7 +177,7 @@ def t_performance(browser):
             p.add_init_script("""window.__lab={};
               new PerformanceObserver(l=>{window.__lab.lcp=l.getEntries().at(-1).startTime}).observe({type:'largest-contentful-paint',buffered:true});
               new PerformanceObserver(l=>{window.__lab.fcp=l.getEntries().find(e=>e.name==='first-contentful-paint')?.startTime}).observe({type:'paint',buffered:true});""")
-            p.goto(BASE)
+            p.goto(BASE + "index.html?mode=alenafit")
             p.wait_for_load_state('networkidle')
             p.evaluate('document.fonts.ready')
             metric=p.evaluate("""()=>({...window.__lab,domReady:performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd,

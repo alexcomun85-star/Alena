@@ -105,7 +105,7 @@ with sync_playwright() as p:
     # Widget keeps the conversation frame alive when switching to actions.
     page.route('https://assistant.alenafit.com/**',lambda route:route.fulfill(status=200,content_type='text/html',body='<p>Тестовый чат</p>'))
     page.set_viewport_size({'width':390,'height':844})
-    page.goto('http://localhost:8766/')
+    page.goto('http://localhost:8766/index.html?mode=alenafit')
     page.locator('.dock-afit').click()  # 390 px: Афита в центре нижней панели
     panel=page.locator('.afit-window')
     expect(panel).to_be_visible()
