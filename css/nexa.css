@@ -154,3 +154,27 @@ html[data-afit-page="mode"]{overflow-x:hidden}
  .nx-bridge{top:107px;height:58px}
 }
 @media(max-width:350px){.nx-choice-card{min-height:260px}.nx-choice-copy h2,.nx-choice-hard .nx-choice-copy h2{font-size:23px!important}.nx-choice-copy p{font-size:14px}.nx-choice-copy>span{font-size:11px}.nx-choice-button{margin-top:54px}}
+/* NEXA training editorial: compact, technical, not another wall of text. */
+.nx-crossfit,.nx-materials{border-top:1px solid #303b35}
+.nx-crossfit-defs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#435349;border:1px solid #435349;border-radius:13px;overflow:hidden;margin-bottom:24px}
+.nx-crossfit-defs>div{display:grid;gap:6px;padding:18px 20px;background:#1a211e;min-width:0}
+.nx-crossfit-defs strong{font-size:clamp(22px,3vw,29px);font-weight:800;color:#a5e3c4;letter-spacing:.06em;line-height:1.12}
+.nx-crossfit-defs span{color:#c8d5cd;font-size:14px;line-height:1.4}
+.nx-emom{padding:clamp(18px,3vw,35px);background:radial-gradient(ellipse at 87% 10%,#314d3f55,transparent 55%),#1a201d;border:1px solid #475b4d;border-radius:17px;overflow:hidden}
+.nx-emom-intro{display:flex;align-items:center;justify-content:space-between;gap:24px;min-width:0}
+.nx-emom-intro>div:first-child{min-width:0}.nx-emom-intro h3{font-size:clamp(22px,3.4vw,32px)!important;margin:4px 0 9px;line-height:1.08}.nx-emom-intro p:last-child{max-width:64ch;color:#bdcbc3;margin:0}
+.nx-emom-dial{flex:none;display:grid;place-content:center;text-align:center;gap:0;width:112px;aspect-ratio:1;border-radius:50%;border:4px solid #99d8b9;outline:1px solid #3d6554;outline-offset:5px;color:#a5e3c4;line-height:1;background:#13231b;box-shadow:0 0 30px #8ccfa61a}
+.nx-emom-dial span{font-size:38px;font-weight:800;letter-spacing:-.08em}.nx-emom-dial small{font-size:11px;letter-spacing:.12em;margin-top:4px}
+.nx-emom-steps{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;margin:24px 0}
+.nx-emom-steps li{display:flex;align-items:center;gap:13px;padding:14px;background:#161d19;border:1px solid #41534a;border-radius:9px;min-width:0}
+.nx-minute{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid #77ad92;color:#a5e3c4;font-weight:700;font-size:14px}
+.nx-emom-steps b,.nx-emom-steps small{display:block;min-width:0;line-height:1.35}.nx-emom-steps b{font-weight:650;font-size:16px;color:#edf5ee}.nx-emom-steps small{font-size:13px;color:#b4c7bb;margin-top:3px}
+.nx-rest-step{background:#26392e!important}.nx-rest-step .nx-minute{background:#a5e3c4;color:#16362a}
+.nx-emom .nx-small{margin:17px 0 0}.nx-source{color:#a5e3c4}
+.nx-material-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.nx-material-grid article{display:flex;flex-direction:column;gap:9px;padding:22px;border:1px solid #43544a;border-radius:13px;background:linear-gradient(160deg,#232d27,#181e1b);min-width:0}
+.nx-material-topic{color:#a5e3c4;letter-spacing:.08em;font-size:11px;font-weight:650}
+.nx-material-grid h3{font-size:22px!important;line-height:1.2;margin:0}.nx-material-grid p{color:#becbc3;font-size:15px;margin:0 0 8px;line-height:1.48}
+.nx-material-grid a{font-size:14px;color:#a5e3c4;align-self:start;margin-top:auto;font-weight:650;text-underline-offset:3px}
+@media(max-width:560px){.nx-crossfit-defs{grid-template-columns:minmax(0,1fr);margin-bottom:18px}.nx-crossfit-defs>div{padding:12px 15px;grid-template-columns:80px minmax(0,1fr);align-items:center}.nx-crossfit-defs strong{font-size:20px}.nx-crossfit-defs span{font-size:13px}.nx-emom-intro{gap:15px}.nx-emom-dial{width:67px;border-width:3px;outline-offset:3px}.nx-emom-dial span{font-size:26px}.nx-emom-dial small{font-size:9px}.nx-emom-intro p:last-child{font-size:14px}.nx-emom-steps,.nx-material-grid{grid-template-columns:1fr}.nx-emom-steps li{padding:12px}.nx-material-grid article{padding:17px}.nx-material-grid h3{font-size:20px!important}.nx-emom .nx-actions{display:grid;grid-template-columns:1fr}.nx-nav{gap:clamp(8px,2vw,13px)}.nx-nav a{font-size:12px}}
+@media(max-width:350px){.nx-nav a{font-size:11px}.nx-nav{gap:9px}}

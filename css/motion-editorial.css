@@ -365,3 +365,12 @@ html[data-afit-page="index"] body.pilot-v2 #tools .tool-group .cat span{font-siz
    @keyframes kinClock{from{transform:rotate(-70deg)}to{transform:rotate(290deg)}}
  }
 }
+
+/* Timer graphics use one native phase animation, not a layout-changing width transition.
+   Keep the large dial and interactive controls stationary during a running interval. */
+@media screen {
+ html[data-afit-page] #iT #tBar[data-timer-managed]{width:100%!important;transform:scaleX(0);transform-origin:0 50%;transition:none!important}
+ html[data-afit-page] #iT #edTimerArc{transition:stroke .18s ease}
+ html[data-afit-page] #iT .atelier-timer-brass{translate:none!important;rotate:none!important;transition:none!important}
+ html[data-afit-page] #iT[data-running=true] .atelier-timer-brass{animation:none!important;opacity:1!important}
+}

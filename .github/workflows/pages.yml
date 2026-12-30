@@ -81,6 +81,7 @@ jobs:
           retry python tests/visual_refresh.py
           retry python tests/unified_ui.py
           retry python tests/nexa_flow.py
+          retry python tests/timer_smooth.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

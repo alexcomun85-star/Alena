@@ -5,5 +5,5 @@
  }
  // The design uses the existing timer's actual phase progress. No timing or calculations are duplicated.
  const bar=document.getElementById('tBar'),arc=document.getElementById('edTimerArc');
- if(bar&&arc){const sync=()=>{const p=Math.max(0,Math.min(100,parseFloat(bar.style.width)||0));arc.setAttribute('stroke-dasharray',p+' '+(100-p));arc.style.opacity=p>0?'1':'0'};new MutationObserver(sync).observe(bar,{attributes:true,attributeFilter:['style']});sync()}
+ if(bar&&arc&&!bar.dataset.timerManaged){const sync=()=>{const p=Math.max(0,Math.min(100,parseFloat(bar.style.width)||0));arc.setAttribute('stroke-dasharray',p+' '+(100-p));arc.style.opacity=p>0?'1':'0'};new MutationObserver(sync).observe(bar,{attributes:true,attributeFilter:['style']});sync()}
 })();

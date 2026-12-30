@@ -3,7 +3,7 @@
 html[data-afit-page] body{color-scheme:only light!important}
 @media screen and (prefers-reduced-motion:no-preference){
 /* Scroll-linked graphic motion is reversible; controls and text never leave their layout. */
-.at-section-art,.at-category-art .at-object,.atelier-weight-object,.atelier-timer-brass,.atelier-macro-art,.atelier-journal-art{
+.at-section-art,.at-category-art .at-object,.atelier-weight-object,.atelier-macro-art,.atelier-journal-art{
  translate:0 var(--at-shift,0px);rotate:var(--at-rotation,0deg);
  transition:translate .18s cubic-bezier(.2,.75,.25,1),rotate .18s cubic-bezier(.2,.75,.25,1);
 }
@@ -41,5 +41,5 @@ html[data-afit-page] .afit-window.is-closing{animation:afitClose .34s cubic-bezi
 }
 }
 @media(prefers-reduced-motion:reduce){
- .at-section-art,.at-category-art .at-object,.atelier-weight-object,.atelier-timer-brass,.atelier-macro-art,.atelier-journal-art{translate:none!important;rotate:none!important;transition:none!important}
+ .at-section-art,.at-category-art .at-object,.atelier-weight-object,.atelier-macro-art,.atelier-journal-art{translate:none!important;rotate:none!important;transition:none!important}
 }

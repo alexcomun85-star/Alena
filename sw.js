@@ -2,10 +2,10 @@
    Страницы: сначала сеть (чтобы обновления приходили сразу), без сети — сохранённая копия,
    а если копии нет — страница «Нет интернета». Данные журналов (localStorage) кеш не затрагивает.
    Стили, скрипты, картинки: сначала из кэша, в фоне обновляются. */
-const VERSION = 'alenafit-release-20261230-v85-nexa';
+const VERSION = 'alenafit-release-20261230-v86-timer-crossfit';
 // CSS/JS адреса совпадают с подключениями страниц, включая версию кэша.
 const CORE = [
-  "./css/nexa.css?v=1",
+  "./css/nexa.css?v=2",
   "./js/nexa-mode.js?v=1",
   "./js/nexa.js?v=1",
   "./mode.html",
@@ -32,11 +32,11 @@ const CORE = [
   "./css/atelier-editorial.css?v=2",
   "./css/atelier-editorial.css?v=3",
   "./css/atelier-journey.css?v=1",
-  "./css/atelier-motion.css?v=1",
+  "./css/atelier-motion.css?v=2",
   "./css/atelier-polish.css?v=1",
   "./css/atelier-portraits.css?v=1",
   "./css/atelier-quiz.css?v=1",
-  "./css/atelier.css?v=3",
+  "./css/atelier.css?v=4",
   "./css/brand-pilot.css?v=1",
   "./css/card-reveal.css?v=20261031smooth1",
   "./css/daylight.css?v=2",
@@ -46,7 +46,7 @@ const CORE = [
   "./css/fonts.css?v=20261028b",
   "./css/gym-images.css?v=20261028j",
   "./css/home-motion.css?v=20261028b",
-  "./css/motion-editorial.css?v=2",
+  "./css/motion-editorial.css?v=3",
   "./css/pilot-review.css?v=2",
   "./css/site.css?v=20261102plan",
   "./css/unified-ui.css?v=20261229unified1",
@@ -58,7 +58,7 @@ const CORE = [
   "./js/atelier-journey.js?v=1",
   "./js/atelier-polish.js?v=1",
   "./js/atelier-quiz.js?v=1",
-  "./js/atelier-reverse.js?v=1",
+  "./js/atelier-reverse.js?v=2",
   "./js/atelier.js?v=1",
   "./js/brand-pilot.js?v=1",
   "./js/card-reveal.js?v=20261230reversible2",
@@ -75,9 +75,9 @@ const CORE = [
   "./js/gestures.js?v=20261027q",
   "./js/golod.js?v=20261026e",
   "./js/gym.js?v=20261028j",
-  "./js/interval-timer.js?v=1",
+  "./js/interval-timer.js?v=2",
   "./js/korzina.js?v=20261026e",
-  "./js/motion-editorial.js",
+  "./js/motion-editorial.js?v=20261230timer",
   "./js/myzal.js?v=20261028b",
   "./js/nav.js?v=20261230smooth1",
   "./js/nutrition-plan.js?v=20261101yogurt1",
