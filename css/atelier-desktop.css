@@ -1,0 +1,97 @@
+/* Wide-screen composition only. Mobile and Fold rules remain untouched. */
+@media screen and (min-width:1024px){
+  html[data-afit-page] .bar.g{padding-inline:clamp(18px,2.5vw,36px)}
+  html[data-afit-page] .bar .w{max-width:1320px;width:100%;gap:clamp(6px,.75vw,12px);justify-content:space-between}
+  html[data-afit-page] .bar .tnav{min-width:0;flex:1 1 auto;justify-content:center;margin-inline:0;gap:clamp(2px,.45vw,8px)}
+  html[data-afit-page] .bar .dd-btn{white-space:nowrap;padding-inline:clamp(5px,.5vw,10px)}
+  html[data-afit-page] .bar .brand{flex:0 0 auto;min-width:0}
+  html[data-afit-page] .bar :is(.zal-btn,.inst-btn,.btn-main){flex:0 0 auto;margin-inline:0}
+  /* Full figure and balanced editorial hero rather than clipping a large image. */
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero{padding-block:26px 18px!important}
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w{
+    max-width:1160px;width:100%;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+    grid-template-rows:1fr min-content min-content 1fr;column-gap:clamp(26px,4vw,56px);row-gap:12px;padding:0 16px;align-items:start;
+  }
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.hero-over{align-self:end;min-width:0}
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.hero-over h1{font-size:clamp(40px,4.0vw,57px)!important;line-height:1.07;text-wrap:balance;white-space:normal;letter-spacing:-.052em}
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.sub{font-size:16px;line-height:1.48;max-width:61ch}
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.cta{gap:9px;margin:0!important}
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.editorial-all{align-self:start}
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.hero-photo{
+    grid-column:2;grid-row:1/5;align-self:center!important;justify-self:center;
+    width:100%;height:clamp(335px,28vw,420px)!important;max-height:none!important;overflow:visible!important;
+    mask-image:none!important;-webkit-mask-image:none!important;
+  }
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .hero-photo>img{
+    width:100%!important;height:100%!important;max-width:100%;object-fit:contain!important;object-position:center!important;max-height:none!important;
+  }
+  /* About: the former Fold grid flattened its text into three rows on desktop,
+     centering one paragraph at the bottom of an oversized picture. Restore a true two-column editorial layout. */
+  html[data-afit-page="index"] body.pilot-v2 #about>.w{padding:28px clamp(24px,3vw,40px)!important;border:1px solid #e3ded2!important;border-radius:22px!important;background:#fffdf8!important}
+  html[data-afit-page="index"] body.pilot-v2 #about .about{
+    display:grid!important;grid-template-columns:minmax(260px,340px) minmax(0,1fr)!important;grid-template-rows:auto!important;column-gap:clamp(25px,4vw,52px)!important;row-gap:0!important;align-items:start!important;margin-top:20px;
+  }
+  html[data-afit-page="index"] body.pilot-v2 #about .at-profile-photo{
+    grid-column:1!important;grid-row:1!important;align-self:start!important;justify-self:start!important;width:100%!important;max-width:340px!important;margin:0!important;
+  }
+  html[data-afit-page="index"] body.pilot-v2 #about .at-profile-photo img{
+    width:100%!important;height:auto!important;aspect-ratio:4/4.65!important;object-fit:cover!important;object-position:center 32%!important;border-radius:12px!important;
+  }
+  html[data-afit-page="index"] body.pilot-v2 #about .about-text{
+    display:grid!important;grid-column:2!important;grid-row:1!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:14px;align-content:start!important;min-width:0;
+  }
+  html[data-afit-page="index"] body.pilot-v2 #about .about-text>p:first-child,
+  html[data-afit-page="index"] body.pilot-v2 #about .about-text>p.muted{
+    grid-column:1!important;grid-row:auto!important;align-self:start!important;max-width:67ch;font-size:16px;line-height:1.6;
+  }
+  html[data-afit-page="index"] body.pilot-v2 #about .creds{
+    grid-column:1!important;grid-row:auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:20px!important;align-items:stretch;background:transparent!important;
+  }
+  html[data-afit-page="index"] body.pilot-v2 #about .creds div{padding-top:9px;padding-bottom:9px}
+  html[data-afit-page="index"] body.pilot-v2 #zachem>.w{margin-inline:auto!important;max-width:1140px!important}
+  html[data-afit-page="index"] body.pilot-v2 #zachem .at-teaser-photo{max-width:240px!important}
+  html[data-afit-page="index"] body.pilot-v2 #zachem .eat-photo{grid-template-columns:minmax(0,1fr) minmax(0,245px)!important;padding:24px 32px!important}
+  /* Interior pages: let the actual tools begin sooner vertically. Preserve all controls and navigation. */
+  html[data-afit-page]:not([data-afit-page="index"]) .page-hero.at-section-hero{padding-block:23px 25px}
+  html[data-afit-page]:not([data-afit-page="index"]) .at-section-hero>.w{
+    grid-template-columns:minmax(0,1fr) minmax(180px,22%);column-gap:36px;row-gap:5px;align-items:start;
+  }
+  html[data-afit-page]:not([data-afit-page="index"]) .at-section-hero .w h1{font-size:clamp(35px,3.6vw,49px);line-height:1.1}
+  html[data-afit-page]:not([data-afit-page="index"]) .at-section-hero>.w>.at-section-art{max-width:208px}
+  html[data-afit-page]:not([data-afit-page="index"]) .at-section-hero .w :is(.toc,.task-shortcuts,.safety,.notice){margin-top:8px}
+  /* The desktop assistant should sit in the margin, never across a text column. */
+  html[data-afit-page] .afit-launch{bottom:max(22px,env(safe-area-inset-bottom,0px));right:max(18px,env(safe-area-inset-right,0px));height:50px;padding:0 13px 0 5px;gap:7px;min-width:50px}
+  html[data-afit-page] .afit-launch .afit-symbol{width:40px;height:40px}
+  html[data-afit-page] .afit-launch .afit-label{max-width:70px}
+  html[data-afit-page] .afit-launch small{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+  html[data-afit-page] .afit-launch.is-compact{gap:0;padding-right:5px}
+  html[data-afit-page] .afit-launch.is-compact .afit-label{max-width:0}
+  html[data-afit-page] .afit-nudge{bottom:86px}
+}
+@media screen and (min-width:1024px) and (max-width:1279px){
+  /* On laptop widths an intentional second navigation row is more legible than a cramped single row. */
+  html[data-afit-page] .bar .w{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-rows:56px 36px;height:auto;gap:0 10px;align-items:center}
+  html[data-afit-page] .bar .brand{grid-column:1;grid-row:1;justify-self:start}
+  html[data-afit-page] .bar .zal-btn{grid-column:2;grid-row:1}
+  html[data-afit-page] .bar .inst-btn{grid-column:3;grid-row:1}
+  html[data-afit-page] .bar .w>.btn-main{grid-column:4;grid-row:1}
+  html[data-afit-page] .bar .tnav{grid-column:1/-1;grid-row:2;justify-content:center;gap:clamp(4px,1.1vw,15px);margin:0}
+  html[data-afit-page] .bar .dd-btn{font-size:14px}
+  html[data-afit-page] .afit-launch{width:50px;min-width:50px;padding:0;justify-content:center;gap:0}
+  html[data-afit-page] .afit-launch .afit-label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+  html[data-afit-page="index"] body.pilot-v2 #about .about{grid-template-columns:minmax(240px,300px) minmax(0,1fr)!important}
+  html[data-afit-page="index"] body.pilot-v2 #about .at-profile-photo{max-width:300px!important}
+}
+@media screen and (min-width:1600px){
+  /* Wider desktop canvas, without stretching controls or body copy across the whole monitor. */
+  html[data-afit-page] main>section>.w,
+  html[data-afit-page] .page-hero>.w,
+  html[data-afit-page] footer>.w{max-width:1260px}
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w{max-width:1260px}
+  html[data-afit-page="index"] body.pilot-v2 #about>.w,
+  html[data-afit-page="index"] body.pilot-v2 #zachem>.w{max-width:1260px!important}
+  html[data-afit-page="index"] body.pilot-v2 #about .about{grid-template-columns:minmax(300px,370px) minmax(0,1fr)!important}
+  html[data-afit-page="index"] body.pilot-v2 #about .at-profile-photo{max-width:370px!important}
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.hero-photo{height:440px!important}
+  html[data-afit-page="index"] body.pilot-v2.design-pilot .hero .w>.hero-over h1{font-size:60px!important}
+}
