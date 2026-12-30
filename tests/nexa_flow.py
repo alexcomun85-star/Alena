@@ -32,6 +32,8 @@ def run(browser):
         check(f'{width}: возрастное ограничение',True,'пока не подходит' in p.locator('#nx-quiz-result').inner_text())
         p.locator('#nx-quiz button[type="reset"]').click()
         check(f'{width}: сброс теста',False,p.locator('#nx-quiz-result').is_visible())
+        check(f'{width}: четыре материала канала',4,p.locator('#materials article a[href^="https://t.me/alena_gymmom/"]').count())
+        check(f'{width}: четыре шага EMOM',4,p.locator('#crossfit .nx-emom-steps li').count())
         p.locator('#tools a[href="kalorii.html"]').click();p.wait_for_url('**/kalorii.html')
         check(f'{width}: из инструмента можно вернуться в NEXA',True,p.locator('.nx-modebar .nx-mode-nexa').is_visible())
         p.goto(BASE);p.wait_for_url('**/nexa.html')

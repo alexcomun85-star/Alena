@@ -2,7 +2,7 @@
  'use strict';
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  if(reduce.matches||!('IntersectionObserver' in window))return;
- const targets=[...document.querySelectorAll('.at-section-art,.at-category-art .at-object,.atelier-weight-object,.atelier-timer-brass,.atelier-macro-art,.atelier-journal-art,.hero-photo>img')];
+ const targets=[...document.querySelectorAll('.at-section-art,.at-category-art .at-object,.atelier-weight-object,.atelier-macro-art,.atelier-journal-art,.hero-photo>img')];
  if(!targets.length)return;
  // Use a stable parent as coordinate reference. Motion follows scroll position in either direction.
  const bound=new Map(targets.map(el=>[el,el.parentElement||el]));
