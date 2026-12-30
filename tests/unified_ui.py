@@ -14,7 +14,7 @@ PAGES=sorted(Path('.').glob('*.html'))
 SCREEN={'index','kalorii','servisy','progress','pitanie','nauka','recepty','assistant-tools','offline','zal'}
 
 def test(browser):
-    for width,height in ((320,740),(390,844),(700,760),(1024,768),(1366,900)):
+    for width,height in ((320,740),(390,844),(700,760),(1024,768),(1366,900),(1920,1080)):
         ctx=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce',service_workers='block')
         host=urlsplit(BASE).netloc
         ctx.route('**/*',lambda route:route.continue_() if urlsplit(route.request.url).netloc==host else route.abort())

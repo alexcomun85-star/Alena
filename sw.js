@@ -2,9 +2,10 @@
    Страницы: сначала сеть (чтобы обновления приходили сразу), без сети — сохранённая копия,
    а если копии нет — страница «Нет интернета». Данные журналов (localStorage) кеш не затрагивает.
    Стили, скрипты, картинки: сначала из кэша, в фоне обновляются. */
-const VERSION = 'alenafit-release-20261230-v83-holiday';
+const VERSION = 'alenafit-release-20261230-v84-desktop';
 // CSS/JS адреса совпадают с подключениями страниц, включая версию кэша.
 const CORE = [
+  "./css/atelier-desktop.css?v=1",
   "./css/atelier-holiday.css?v=1",
   "./js/atelier-holiday.js?v=1",
   "./img/holiday/sprig.webp",

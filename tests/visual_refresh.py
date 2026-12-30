@@ -108,6 +108,24 @@ def test(browser):
     p.keyboard.press('Escape')
     ctx.close()
 
+def desktop_layout(browser):
+    for width in (1024,1200,1440,1920):
+        ctx=browser.new_context(viewport={'width':width,'height':900},service_workers='block',reduced_motion='reduce')
+        only_local(ctx)
+        p=fresh(ctx,'index.html')
+        p.evaluate('document.fonts.ready')
+        check(f'ПК {width}: все пункты шапки внутри экрана',True,p.evaluate("""()=>[...document.querySelectorAll('.bar .w > :not(.menu-btn),.bar .dd-btn')].filter(e=>e.getClientRects().length).every(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=document.documentElement.clientWidth+1})"""))
+        check(f'ПК {width}: фото целиком в своей колонке',True,p.evaluate("""()=>{const e=document.querySelector('.hero-photo img'),a=e.getBoundingClientRect(),b=e.closest('figure').getBoundingClientRect();return getComputedStyle(e).objectFit==='contain' && a.height<=b.height+1 && a.width<=b.width+1}"""))
+        check(f'ПК {width}: биография и портрет выровнены по началу',True,p.evaluate("""()=>{const a=document.querySelector('#about .at-profile-photo').getBoundingClientRect(),b=document.querySelector('#about .about-text > p').getBoundingClientRect();return Math.abs(a.top-b.top)<=16 && a.right<=b.left && a.width<=390}"""))
+        check(f'ПК {width}: тест и все 24 инструмента',24,p.locator('#tools .cat').count())
+        p.locator('.bar .dd-btn').first.click()
+        p.locator('#dd-me').wait_for(state='visible')
+        p.keyboard.press('Escape')
+        p.locator('#dd-me').wait_for(state='hidden')
+        check(f'ПК {width}: без ошибок JS',[],p._errors)
+        if width in (1440,1920):p.screenshot(path=str(OUT/f'desktop-{width}.png'))
+        ctx.close()
+
 def seasonal(browser):
     from datetime import datetime, timezone
     for width in (320,390,700,1366):
@@ -135,6 +153,7 @@ if __name__=='__main__':
         browser=pw.chromium.launch(executable_path=os.environ.get('ALENAFIT_CHROMIUM'))
         test(browser)
         seasonal(browser)
+        desktop_layout(browser)
         browser.close()
     passed=sum(ok for ok,*_ in RESULTS)
     print(f'Графический слой: {passed} из {len(RESULTS)} проверок пройдены')
